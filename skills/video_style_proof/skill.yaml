@@ -1,6 +1,6 @@
 name: "video_style_proof"
-title: "Video Style Proof"
-description: "Prove a new or adapted video style, rendering standard, or asset set with one short example at the full locked quality bar for the user to rate before it is locked, batched, or posted."
+title: "Video Style Proof and Final Audit"
+description: "Prove a new or adapted video style, rendering standard, or asset set with one short example at the full locked quality bar for the user to rate before it is locked, batched, or posted, verify locked character, presenter, or mascot master assets exist before any video production that uses them instead of redrawing a missing one, and audit a finished narrated video file as a viewer and listener before it is delivered or uploaded."
 category: "Media"
 include_in_prompt: true
 skill_improvement:

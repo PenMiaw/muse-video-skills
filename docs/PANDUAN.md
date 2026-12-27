@@ -1,6 +1,6 @@
 # Panduan Penggunaan — Muse Video Skills
 
-Panduan lengkap berbahasa Indonesia untuk mendapatkan, memasang, dan memakai 17 skill produksi video di repo ini. README utama repo ini berbahasa Inggris; dokumen ini adalah pendalaman versi Indonesianya.
+Panduan lengkap berbahasa Indonesia untuk mendapatkan, memasang, dan memakai 18 skill produksi video di repo ini. README utama repo ini berbahasa Inggris; dokumen ini adalah pendalaman versi Indonesianya.
 
 ---
 
@@ -14,7 +14,7 @@ Skill adalah **buku panduan kerja (playbook)** yang dimuat Muse saat dibutuhkan.
 
 Analogi gampangnya: Muse adalah pekerjanya, skill adalah SOP-nya. Tanpa skill, Muse mengerjakan video dengan caranya sendiri yang berubah-ubah. Dengan skill, setiap video mengikuti alur dan standar yang sama.
 
-### Tujuh belas skill di repo ini
+### Delapan belas skill di repo ini
 
 | Perintah | Format video |
 |---|---|
@@ -34,6 +34,7 @@ Analogi gampangnya: Muse adalah pekerjanya, skill adalah SOP-nya. Tanpa skill, M
 | `/kolase` `/bongkar` `/gamejadul` `/simrumah` | Empat style pack animasi bernama sendiri di standar 3D real: Kolase Fakta (meja arsip, peta pop-up, benang merah), Bongkar Tuntas (exploded view benda nyata berlabel utuh), Misi Kampung (3D low-poly jadul padat + HUD misi), Sim Rumah Tangga (rumah cutaway memenuhi frame + bar kebutuhan); objek mirip benda aslinya, mesh padat kaya, gate anti-cacat storyboard |
 | `/bedah` | Explainer landscape 16:9 bedah objek render-by-code: satu hero object/mesin/kendaraan 3D utuh di lingkungan minimalnya di-orbit kamera dan dibedah per bab — hook skala, dimensi garis ukur beranimasi, bagian luar terlabel, mekanisme bergerak, bagian tersembunyi/bawah permukaan, cutaway interior dollhouse, recap profil semua label; label pill + garis penunjuk menempel komponen, subtitle terbakar sinkron klausa, objek mirip benda aslinya mesh padat bertekstur, gate anti-cacat storyboard, mastering -14 LUFS |
 | `/render` | Overlay rendering + mastering untuk semua video render-by-code: scene/color management Three.js, satu sumber bayangan bernama, contact shadow, kamera, juice, variasi set seeded, budget SwiftShader, mastering -14 LUFS, QC gaya playtest |
+| `/framework` | Overlay picker framework narasi untuk semua skill bernarasi: pilih satu dari 8 framework naskah (HIC, PREP, HEAR, IDEA, MAP, SIP, TELL, PASA) dari tujuan video sebelum naskah ditulis, deklarasi `FRAMEWORK:` wajib di intake, penanda beat di tabel scene host, template kalimat + timing per beat, QC payoff-menjawab-hook; companion overlay seperti /hidup dan /render, tidak menggantikan skill host; cheat sheet PDF di `skills/framework_picker/examples/` |
 | (bukti gaya) | Buktikan gaya baru/adaptasi dengan satu contoh pendek di standar penuh untuk dinilai kreator sebelum dikunci/dibatch/diposting; placeholder flat = bukti gagal |
 
 Skill-skill pembuat video berbagi pola yang sama: **checklist berkode → persetujuanmu → tabel scene → produksi → QC → paket posting**. Detail polanya ada di bagian 3.
@@ -53,7 +54,7 @@ Skill-skill pembuat video berbagi pola yang sama: **checklist berkode → perset
 1. **Unduh repo ini.** Pilih salah satu:
    - Clone: `git clone <alamat-repo-ini>` di folder mana pun, atau
    - Download ZIP dari halaman GitHub repo ini lalu ekstrak.
-2. **Salin folder skill yang kamu mau.** Di dalam repo ada folder `skills/` berisi 17 folder skill. Salin folder yang kamu butuhkan (boleh semuanya) ke direktori custom skills di workspace Muse-mu:
+2. **Salin folder skill yang kamu mau.** Di dalam repo ada folder `skills/` berisi 18 folder skill. Salin folder yang kamu butuhkan (boleh semuanya) ke direktori custom skills di workspace Muse-mu:
    ```
    ~/workspace/custom-skills/
    ```
@@ -364,7 +365,21 @@ Kamu:  gas
 Muse: (tabel scene per bab + kolom RENDER → storyboard stills + anti-cacat gate → render penuh → QC frame final + tabel bukti + uji bisu → paket posting + link download untuk persetujuan)
 ```
 
-### 3.18 Contoh hasil nyata — satu contoh terbaik per skill
+### 3.18 `/framework` — picker framework narasi (overlay intake untuk skill bernarasi)
+
+**Sintaks:** `/framework` untuk memanggilnya langsung (misalnya "/framework, video ini enaknya pakai framework apa?"), atau otomatis sebagai overlay di intake setiap skill bernarasi sebelum naskah ditulis.
+
+**Cara kerjanya:** companion overlay seperti `/hidup` (3.5) dan `/render` (3.15) — menambah, tidak menggantikan, gate/intake/cast lock skill host. Di intake, tujuan video dipetakan ke satu dari 8 framework naskah dalam 10 detik: fakta/penasaran → **HIC** (Hook → Insight → Conclusion), koreksi kesalahan → **MAP** (Mistake → Alternative → Process), cerita pendek/misteri hangat → **SIP** (Situation → Insight → Payoff), bedah kasus/review → **HEAR** (Hook → Example → Analysis → Recommendation), ngajarin konsep/tutorial → **IDEA** (Identify → Define → Explain → Apply), argumen/opini → **PREP** (Point → Reason → Example → Point), pengalaman personal → **TELL** (Trigger → Experience → Lesson → Learning), jualan/CTA → **PASA** (Problem → Amplify → Solution → Action). Peringkat kreator: SIP + MAP + HIC tiga utama, HEAR/IDEA pendukung explainer, PASA hanya saat jualan, PREP/TELL situasional. Satu framework primer per video (sekunder hanya ekor CTA PASA atau hook); kreator menyebut framework → itu yang dipakai; tujuan ambigu → default host, produksi tidak diblokir pertanyaan. Pilihan wajib dideklarasikan di output intake/storyboard dengan format `FRAMEWORK: <nama> | Tujuan: <...> | Beat: <beat1 → beat2 → ...> | Alasan: <satu kalimat> | Durasi target: <...>`, tabel scene host menandai beat framework per adegan, tiap beat punya bukti visual (narasi=visual), hook terbaca di frame pertama/0–3 detik (mute test), payoff menjawab hook, thumbnail tanpa spoiler payoff, satu kesimpulan/CTA. Default per host tertulis di seksi FRAMEWORK PICKER tiap skill bernarasi (misalnya /motion MAP/HIC, /bedah HEAR, /roblox SIP, style pack 3.14 per pack); `/gantipresenter` hanya memakai picker bila naskah dub ditulis ulang, dan bukti gaya (3.16) memeriksanya sebagai QC. ASMR, /tinybuild, /mini-cooking, dan /tilt-shift tidak memakai picker ini — trigger suara/proses/visual yang memimpin. Cheat sheet lengkap (picker, kartu tiap framework, contoh naskah, checklist QC, lembar isian kosong) ada di [`skills/framework_picker/examples/cheat-sheet-framework-produksi-video.pdf`](../skills/framework_picker/examples/cheat-sheet-framework-produksi-video.pdf). Dikunci kreator 2026-12-27.
+
+**Contoh percakapan:**
+
+```
+Kamu:  /motion kenapa raket nyamuk bunyi pletak
+Muse: FRAMEWORK: MAP | Tujuan: koreksi kesalahan + proses | Beat: Mistake → Alternative → Process | Alasan: penonton kira setrumnya listrik rumah langsung | Durasi target: ±60 detik
+       (checklist berkode → tabel scene berpenanda beat → storyboard → render → QC payoff-menjawab-hook → paket posting)
+```
+
+### 3.19 Contoh hasil nyata — satu contoh terbaik per skill
 
 Skill-skill ini bukan teori: masing-masing sudah dipakai memproduksi video beneran dari awal sampai jadi. Ini satu contoh terbaik untuk tiap skill — perhatikan teknik yang ditunjukkannya:
 

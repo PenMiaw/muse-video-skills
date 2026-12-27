@@ -27,6 +27,20 @@ SUPERSEDES any earlier "no gates / lighter flow / no five SOP gates" statement i
 - Render pattern: deterministic `render(t)` scene + playwright-core + Chromium Headless Shell + SwiftShader, frames piped to ffmpeg, as proven in `projects/bioflok-roblox/` and `projects/horor-sumur-tua/`. Reference render speed ~0.65–0.8 s/frame for sparse sets and **1.21 s/frame measured for the locked ROBLOX PADAT standard** (2026-12-15 test) at 720x1280 — keep scenes low-poly and use InstancedMesh for repeated elements (e.g. baseplate studs).
 - Supporting characters: build variants from the same box system (villager, friend, ghost — the horror test's pale unlit blocky ghost with hollow black eyes worked well for jumpscares).
 
+## FRAMEWORK PICKER (wajib di intake, terkunci kreator 2026-12-27)
+
+Sebelum naskah ditulis, pilih framework narasi lewat overlay
+`framework_picker` (/framework) — sumber kebenaran picker 8 framework
+(HIC, PREP, HEAR, IDEA, MAP, SIP, TELL, PASA), template per beat, dan
+aturan mainnya ada di sana. Default host ini: SIP primer (horor/misteri), HIC untuk fun facts, MAP untuk mitos-vs-sains.
+Kreator menyebut framework → pakai itu; tujuan ambigu → default host,
+jangan blokir produksi. Wajib deklarasi di output intake/storyboard:
+`FRAMEWORK: <nama> | Tujuan: <...> | Beat: <beat1 → beat2 → ...> | Alasan: <satu kalimat> | Durasi target: <...>`
+Satu framework primer per video (sekunder hanya ekor CTA PASA atau hook);
+scene table wajib menandai beat framework per adegan, tiap beat punya
+bukti visual (narasi=visual), hook lolos mute test 0–3 detik, payoff
+menjawab hook, thumbnail tanpa spoiler payoff, satu kesimpulan/CTA.
+
 ## Intake checklist
 
 TWO-STEP INTAKE (the creator, 2026-12-07: "CHECKLIST /roblox nya lu kasih gwa dulu apa saja biar gwa bisa bales jika ada revisi"): present the CHECKLIST FIRST AND ALONE — do not attach the scene table in the same message. Wait for the user to reply with revision codes (or "gas"). Only after the checklist is settled, present the scene table (for >30 s videos) as the second step and wait for its OK before producing. Never bundle checklist + scene table + production into one step.

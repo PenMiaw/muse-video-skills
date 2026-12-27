@@ -74,6 +74,20 @@ urutan adegan referensi orang lain.
    atau mengirim ke webhook/platform mana pun tanpa ACC eksplisit per
    kasus.
 
+## FRAMEWORK PICKER (wajib di intake, terkunci kreator 2026-12-27)
+
+Sebelum naskah ditulis, pilih framework narasi lewat overlay
+`framework_picker` (/framework) — sumber kebenaran picker 8 framework
+(HIC, PREP, HEAR, IDEA, MAP, SIP, TELL, PASA), template per beat, dan
+aturan mainnya ada di sana. Default host ini: HIC primer, HEAR/IDEA alternatif.
+Kreator menyebut framework → pakai itu; tujuan ambigu → default host,
+jangan blokir produksi. Wajib deklarasi di output intake/storyboard:
+`FRAMEWORK: <nama> | Tujuan: <...> | Beat: <beat1 → beat2 → ...> | Alasan: <satu kalimat> | Durasi target: <...>`
+Satu framework primer per video (sekunder hanya ekor CTA PASA atau hook);
+scene table wajib menandai beat framework per adegan, tiap beat punya
+bukti visual (narasi=visual), hook lolos mute test 0–3 detik, payoff
+menjawab hook, thumbnail tanpa spoiler payoff, satu kesimpulan/CTA.
+
 ## Format episode (terkunci dari prototipe)
 
 - Vertikal 9:16, **720×1280**, 24 fps (acuan prototipe). Durasi

@@ -136,6 +136,20 @@ contact below still apply in full.
   per video. Do NOT recycle a fixed 3-pose library across videos. Reuse an
   accepted asset only for holds and continuity inside the same video.
 
+## FRAMEWORK PICKER (wajib di intake, terkunci kreator 2026-12-27)
+
+Sebelum naskah ditulis, pilih framework narasi lewat overlay
+`framework_picker` (/framework) — sumber kebenaran picker 8 framework
+(HIC, PREP, HEAR, IDEA, MAP, SIP, TELL, PASA), template per beat, dan
+aturan mainnya ada di sana. Default host ini: SIP primer, MAP/HIC alternatif.
+Kreator menyebut framework → pakai itu; tujuan ambigu → default host,
+jangan blokir produksi. Wajib deklarasi di output intake/storyboard:
+`FRAMEWORK: <nama> | Tujuan: <...> | Beat: <beat1 → beat2 → ...> | Alasan: <satu kalimat> | Durasi target: <...>`
+Satu framework primer per video (sekunder hanya ekor CTA PASA atau hook);
+scene table wajib menandai beat framework per adegan, tiap beat punya
+bukti visual (narasi=visual), hook lolos mute test 0–3 detik, payoff
+menjawab hook, thumbnail tanpa spoiler payoff, satu kesimpulan/CTA.
+
 ## Intake — TWO-STEP, like /roblox (hard rule)
 
 1. Send the CHECKLIST FIRST AND ALONE. Wait for the user's revision codes or

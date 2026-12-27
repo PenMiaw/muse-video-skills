@@ -58,6 +58,17 @@ Applies to the generated mascot clip and the composite, checked on the clip's fr
 
 - Mute the generated clip audio. Loop the clip for the full duration of the edit, crop and scale it to fill the presenter panel, and tell the user plainly that the talking clip repeats on a loop.
 
+## FRAMEWORK PICKER (wajib di intake, terkunci kreator 2026-12-27)
+
+Picker overlay `framework_picker` (/framework) hanya berlaku di host ini
+bila naskah dub **ditulis ulang** (bukan terjemahan setia). Pada
+terjemahan setia: deklarasikan framework naskah sumber di intake
+(`FRAMEWORK: <nama> | Tujuan: <...> | Beat: <beat1 → beat2 → ...> | Alasan: <satu kalimat> | Durasi target: <...>`)
+dan jangan ubah struktur konten asli demi framework. Bila naskah memang
+ditulis ulang, pilih satu framework primer dari picker (8 framework:
+HIC, PREP, HEAR, IDEA, MAP, SIP, TELL, PASA) dan deklarasikan dengan
+format yang sama; payoff tetap menjawab hook, satu kesimpulan/CTA.
+
 ## Dub the narration in Indonesian
 
 - Write the Indonesian dub script from the original narration, split into numbered segments that follow the original topic flow, and save it beside the project files.

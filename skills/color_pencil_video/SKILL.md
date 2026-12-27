@@ -37,6 +37,20 @@ SUPERSEDES any earlier "no gates / lighter flow / no five SOP gates" statement i
 - Expressions are drawn, not swapped textures: brow/mouth/eye line variants per character, named in the scene table per beat (senyum/kaget/takut/serius/ngantuk set, same as the other pipelines).
 - Depth: at least 2 layers (background sketch lighter/less detailed, foreground full detail) with parallax on camera moves — background strokes are thinner and paler, like a real pencil drawing's depth.
 
+## FRAMEWORK PICKER (wajib di intake, terkunci kreator 2026-12-27)
+
+Sebelum naskah ditulis, pilih framework narasi lewat overlay
+`framework_picker` (/framework) — sumber kebenaran picker 8 framework
+(HIC, PREP, HEAR, IDEA, MAP, SIP, TELL, PASA), template per beat, dan
+aturan mainnya ada di sana. Default host ini: SIP primer, TELL/HIC alternatif.
+Kreator menyebut framework → pakai itu; tujuan ambigu → default host,
+jangan blokir produksi. Wajib deklarasi di output intake/storyboard:
+`FRAMEWORK: <nama> | Tujuan: <...> | Beat: <beat1 → beat2 → ...> | Alasan: <satu kalimat> | Durasi target: <...>`
+Satu framework primer per video (sekunder hanya ekor CTA PASA atau hook);
+scene table wajib menandai beat framework per adegan, tiap beat punya
+bukti visual (narasi=visual), hook lolos mute test 0–3 detik, payoff
+menjawab hook, thumbnail tanpa spoiler payoff, satu kesimpulan/CTA.
+
 ## Intake checklist — TWO-STEP, like /roblox and /stickman (hard rule)
 
 Present the CHECKLIST FIRST AND ALONE; wait for the user's codes or "gas"; only then present the scene table and wait for its OK. Never bundle checklist + scene table + production into one step.

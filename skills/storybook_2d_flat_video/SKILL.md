@@ -2,6 +2,20 @@
 
 Flat 2D vector/storybook animation: pastel palette, simple rounded shapes, clean uncluttered environments, cute minimally-detailed characters with locked identity markers and consistent colours across scenes, clear visual symbols (sun, hills, house, path, props), cross-section views for explanations, time-lapse growth/ageing compression, parallel timelines when the story has them.
 
+## FRAMEWORK PICKER (wajib di intake, terkunci kreator 2026-12-27)
+
+Sebelum naskah ditulis, pilih framework narasi lewat overlay
+`framework_picker` (/framework) — sumber kebenaran picker 8 framework
+(HIC, PREP, HEAR, IDEA, MAP, SIP, TELL, PASA), template per beat, dan
+aturan mainnya ada di sana. Default host ini: SIP primer, IDEA untuk konsep anak, TELL alternatif.
+Kreator menyebut framework → pakai itu; tujuan ambigu → default host,
+jangan blokir produksi. Wajib deklarasi di output intake/storyboard:
+`FRAMEWORK: <nama> | Tujuan: <...> | Beat: <beat1 → beat2 → ...> | Alasan: <satu kalimat> | Durasi target: <...>`
+Satu framework primer per video (sekunder hanya ekor CTA PASA atau hook);
+scene table wajib menandai beat framework per adegan, tiap beat punya
+bukti visual (narasi=visual), hook lolos mute test 0–3 detik, payoff
+menjawab hook, thumbnail tanpa spoiler payoff, satu kesimpulan/CTA.
+
 ## Pipeline
 - Five gates, never skipped or auto-approved: 1 Story, 2 Character, 3 Storyboard (storyboard images sheet), 4 Production/Preview, 5 Final QC. Statuses APPROVE/REVISE/REGENERATE only.
 - Hook in the first 1-3 seconds (curiosity question or mystery), narration-led pacing, one beat every 5-8 seconds, emotional payoff, loop-friendly ending when natural.
