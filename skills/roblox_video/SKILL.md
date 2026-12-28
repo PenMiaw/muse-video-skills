@@ -53,7 +53,8 @@ Present the checklist with LETTERED options per item (like the user's /motion an
 JUDUL: <judul dari command>
 1) KIT LOKASI — 1A Desa  1B Kota  1C Horor  1D Pekarangan/kolam (kit bioflok)  1E Campuran/custom
 2) TEMA — 2A Edukasi Step-by-Step  2B Horor & Misteri  2C Fakta Unik  2D Cerita Rakyat & Legenda
-   2E Komedi  2F Drama & Slice of Life  2G Petualangan  2H Simulasi/Tycoon  2I Rekomendasi Muse
+   2E Komedi  2F Drama & Slice of Life  2G Petualangan  2H Simulasi/Tycoon
+   2I Aturan Dunia / Plot Twist  2J Rekomendasi Muse
 3) FORMAT NASKAH — 3A Narasi voice-over (orang ketiga)  3B Dialog gelembung chat  3C Campuran (narasi + dialog bubble)
    3D POV orang pertama + dialog BERSUARA — DEFAULT BARU untuk semua tema (keputusan the creator 2026-12-07):
    tokoh utama bercerita sebagai "aku", dialog diucapkan pakai suara tokoh, bukan bubble saja
@@ -99,8 +100,23 @@ DEFAULT FORMAT FOR ALL THEMES (the creator, 2026-12-07): checklist **3D — firs
 | Drama & Slice of Life | pertemanan, keluarga, kerja sehari-hari | follow, closeUp, pendulumSwing | Sore hangat | Lembut emosional |
 | Petualangan | perjalanan antar lokasi, misi, harta | follow, groundSkim, crane, dollyIn | Berganti per lokasi | Semangat, tempo naik |
 | Simulasi/Tycoon | mulai dari nol sampai sukses (usaha, ternak, toko) | overheadDive, risingSpiral, crane | Siang, time-lapse terasa | Optimis, progresif |
+| Aturan Dunia / Plot Twist (2I) | satu aturan absurd dinyatakan di hook, eskalasi terukur, makna aturan dibalik di reveal, aturan baru jadi twist penutup | follow, dollyIn, crane, overheadDive (reveal skala) | Siang/sore dunia pertama, kontras jelas di dunia reveal; sore/malam wajib lampu kamera | Penasaran ringan naik ke emosional di reveal, hening singkat sebelum twist penutup |
 
 Multi-location stories are normal: each location is a separate object group in the scene, toggled by segment time; sets are modular kits reused across episodes (build a kit once, keep it in the project library). Location kits are built just-in-time per theme — Kit Desa was planned first (bioflok + most Indonesian horror start there); do not build kits nobody asked for yet.
+
+### Tema 2I — Aturan Dunia / Plot Twist (dikunci kreator 2026-12-29)
+
+Tema di dalam /roblox, BUKAN skill baru dan BUKAN gate baru: ia dipilih di Gate 1 checklist item 2 (kode **2I**, sesudah 2A–2H; 2J Rekomendasi Muse) dan berjalan lewat lima gate yang sama. Diadaptasi dari bedah video referensi aturan tubuh (bertanya → kaki memanjang → kota langit) — yang diambil rumusnya saja, tokoh/aturan/dunia/naskah referensi TIDAK ditiru (anti-slop: aturan dan reveal wajib orisinal tiap judul).
+
+Rumus wajib, urut:
+1. **Aturan absurd dinyatakan di hook (0–3 dtk)** — satu kalimat aturan + bukti visualnya sudah terlihat di frame-1 (FRAME-1 RULE berlaku penuh). Aturan harus bisa digambar harfiah: satu parameter visual berubah tiap aturan dilanggar/dipicu (panjang, jarak, jumlah, warna, bayangan, dsb.).
+2. **Bukti kecil dulu, baru eskalasi terukur** — pelanggaran pertama kecil dan terukur (angka/jarak/jumlah terbaca), lalu naik skala antar-lokasi; tiap pemicu terjadi tepat pada kata pemicunya (delivery-narasi), reaksi badan tokoh wajib, bukan cuma parameter yang berubah.
+3. **Ambang (threshold) eksplisit** — ada angka/batas yang penonton tunggu (pertanyaan ke-10.000, 1 km, 100 hari); mendekati ambang tempo shot memendek.
+4. **Reveal membalik makna aturan** — yang terlihat seperti hukuman/cacat ternyata seleksi, peta, kunci, atau kualifikasi; dunia/tempat kedua tampil kontras visual dari dunia pertama dan bukti fisiknya harfiah di gambar, bukan cuma diceritakan. Twist "ternyata mimpi" tanpa bukti fisik dilarang sebagai reveal utama.
+5. **Payoff emosi satu aksi** — tokoh melakukan satu aksi nyata yang mengubah parameternya terlihat (menyusut, mendekat, berkurang) sebelum penutup.
+6. **Twist penutup: aturan baru** — dunia baru/keadaan baru memberi harga atau aturan lain yang mulai bekerja di detik terakhir (tokoh kedua memicunya), freeze singkat + engagement pertanyaan spesifik.
+
+Default paket: durasi **60–90 detik** (checklist 4C, atau 4A bila naskah padat ±60 dtk), format **3D** POV tokoh utama + dialog bersuara tokoh pendamping, pemeran **8B**, engagement **6A**. Gate 1 wajib menyebut: aturan, parameter visual, angka ambang, reveal, aturan penutup. Gate 2 wajib: set dunia pertama + set dunia reveal + prop bukti parameter. Gate 3 scene table wajib kolom eskalasi (nilai parameter per beat) di samping Gerakan Tokoh + Kata Pemicu. Gate 5 QC menolak: parameter berubah tidak terbaca, reveal tidak terbaca bisu, atau twist penutup tidak terlihat = beat gagal, render ulang.
 
 ## Hook library (first 1–3 seconds, mandatory)
 
