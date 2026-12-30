@@ -405,6 +405,96 @@ dirujuk. Aturan terkunci host menang bila bentrok.
    sebagai kompromi lolos.
 8. **Dosis host ini:** standar penuh tokoh+adegan: klausa, reaksi, bukti, dan arah baca layar berlaku utuh di setiap beat cerita.
 
+### Coverage & Long Utuh (kreator, 2026-12-30 — sesudah analisa video panjang + Short yang gagal delivery)
+
+Diagnosis: sebuah video panjang ternyata tiga Short disambung (CTA
+"Part berikutnya besok" + rekap antar-part masih di dalam "cerita
+lengkap"), narasi menceritakan kejadian yang gambar tidak tunjukkan
+(timbangan bergerak tapi timbangan absen, sembunyi di bawah lapak
+tapi tokoh berdiri, lampu padam tapi gambar tetap terang, pagi ramai
+tapi langit malam, koin terbaca donat, rantai coretan, daun oval),
+satu shot lebar set yang sama hampir semua beat, cahaya tidak berubah
+sore/malam/padam/pagi, tokoh menghadap kamera tanpa eyeline, tokoh
+pendukung kepala melayang di belakang lapak, caption vertikal melebar
+di landscape, SFX tidak terdengar. Di Short-nya: pemberi titipan
+(ibu) tiba-tiba berdiri di lokasi tujuan (pasar) lalu hilang tanpa
+exit, modelnya mirip penjual sampai hook terbaca salah tokoh, caption
+menabrak zona UI Shorts, hook mengulang persis beat akhir, loop
+restart kasar, tokoh vertikal terpotong tepi dengan lantai kosong
+besar. Blok ini menegakkan delivery narasi di atas, bukan lapisan baru.
+
+1. **LONG UTUH, BUKAN SAMBUNGAN SHORT.** Video panjang dirancang dan
+   direkam sebagai satu cerita utuh awal–tengah–klimaks–penutup.
+   Dilarang menyambung file atau naskah part mentah jadi long. Di
+   dalam long tidak ada CTA "part berikutnya besok", tidak ada rekap
+   antar-part; subscribe CTA maksimal satu, di akhir atau cliffhanger
+   yang memang dirancang untuk long. Short boleh dipotong/diturunkan
+   dari cerita yang sama, tapi long tidak boleh berisi sisa struktur part.
+2. **CHECKLIST KLAUSA-KE-SHOT SEBELUM RENDER.** Tiap klausa narasi
+   wajib punya shot bernama sebelum render: subjek, framing, aksi
+   terlihat, kata pemicu. Klausa yang kejadiannya tidak bisa
+   ditunjukkan — prop belum ada, aksi belum teranimasi, keadaan
+   cahaya belum dibuat — wajib ditulis ulang ATAU prop/aksinya
+   dibangun dulu. Klausa tanpa shot = scene table belum lolos.
+3. **COVERAGE MINIMUM.** Master wide + close-up/insert frontal 3–4
+   prop cerita utama + reaction shot. Kamera mengikuti kata
+   benda/subjek klausa (topik yang diceritakan), bukan satu shot
+   lebar dipakai semua beat. Prop payoff terbaca bentuknya di ukuran
+   HP — koin cakram padat berkilau bukan cincin, rantai mata rantai
+   nyata bukan coretan, daun berbentuk daun — dan jadi hero di
+   beat-nya, tidak kecil di belakang tokoh foreground.
+4. **KEADAAN CAHAYA/WAKTU SESUAI NARASI.** Sore, malam, lampu padam,
+   dan pagi adalah keadaan visual berbeda: langit, grade, dan
+   praktikal berubah mengikuti narasi. "Lampu padam" wajib gambar
+   benar-benar gelap, "pagi" wajib langit terang dan set berubah,
+   "sore" tidak boleh langit malam. Kontinuitas salah = QC FAIL.
+5. **STAGING & EYELINE.** Tokoh menghadap lawan bicara/subjek, bukan
+   kamera, kecuali beat POV/alamat penonton yang disengaja. Tokoh
+   pendukung/hantu tidak boleh kepala melayang di belakang lapak/prop
+   — torso utuh terlihat atau staging diubah. Aksi yang diceritakan
+   wajib diperagakan, bukan pose diam menghadap kamera.
+6. **CAPTION PER FORMAT.** Caption long landscape maksimal ±60%
+   lebar frame, di dalam safe area, tidak menutupi kaki/prop/payoff,
+   kontras kata non-aktif cukup. Ukuran vertikal tidak dipakai ulang
+   di landscape.
+7. **AUDIO KEJADIAN.** Jeda napas/sunyi sebelum beat scare/reveal,
+   suara tokoh terbedakan dari narator, SFX kejadian kunci yang
+   diceritakan wajib terdengar, musik ducking di bawah suara.
+8. **QC NONTON PENUH DENGAN CHECKLIST.** MP4 final dicek satu kali
+   penuh lawan checklist klausa-ke-shot, bukan hanya still sampling.
+   Beat gagal dirender ulang, bukan kompromi lolos. Laporan wajib
+   menyebut jumlah klausa diperiksa dan klausa gagal yang dirender ulang.
+9. **PETA TOKOH-LOKASI (kontinuitas kehadiran).** Scene table tiap
+   beat mencatat siapa ada di lokasi mana. Pemberi titipan/peringatan
+   tetap di lokasinya; adegan titipan/peringatan dipentaskan di
+   lokasi pemberinya. Perpindahan lokasi wajib ditunjukkan:
+   establishing lokasi asal → berangkat/perjalanan → tiba. Tokoh
+   dilarang muncul di tujuan atau hilang tanpa beat perpindahan/exit
+   yang terlihat. Adegan yang narasinya di rumah tidak boleh
+   dipentaskan di set lokasi tujuan hanya karena set itu tersedia —
+   bangun lokasi asalnya atau tulis ulang narasinya. Tokoh teleport
+   = QC FAIL.
+10. **IDENTITAS TOKOH TERBEDAKAN.** Tokoh pendukung yang mirip
+    peran/jenis wajib beda model/warna/siluet jelas di ukuran HP,
+    dicek khusus di frame hook; penonton bisa membedakan siapa yang
+    melakukan aksi tanpa bantuan narasi.
+11. **SAFE AREA SHORTS.** Caption dan wajah/subjek utama di luar zona
+    judul/handle bawah dan rel aksi kanan UI Shorts. Caption vertikal
+    tidak edge-to-edge, ada margin samping, kontras kata non-aktif
+    cukup, wrap tidak menyisakan satu kata yatim. QC cek dengan
+    caption player menyala agar title card hook tidak tertutup.
+12. **DISIPLIN HOOK SHORT.** Title card frame-1 terbaca tanpa
+    tabrakan caption; hook boleh menggoda klimaks tapi tidak
+    mengulang persis beat akhir kata-per-kata/gambar-per-gambar.
+13. **CLIFFHANGER + LOOP PART.** Frame akhir Short berima visual
+    dengan frame-1 agar loop nyambung, bukan restart kasar; CTA
+    sebelum titik loop; janji part berikutnya konsisten dengan jadwal
+    tayang yang disarankan.
+14. **KOMPOSISI VERTIKAL.** Lantai/foreground kosong dibatasi, tokoh
+    yang bicara utuh di dalam frame dengan headroom, minimal satu
+    punch-in/insert per klausa scare di vertikal. Tokoh terpotong
+    tepi di shot dialog = QC FAIL, render ulang.
+
 ## KAMUS KAMERA EMOSI (locked 2026-12-21 — gerakan kamera mengikuti emosi narasi)
 
 Locked as a dictionary: aturan kamera lama bilang kamera harus bergerak; kamus ini bilang gerakan MANA untuk emosi APA. Ia mempertegas aturan kamera yang sudah ada di skill ini, bukan menggantikannya. Proven readable in a 5-second test (six labelled moves in sequence, antar-frame QC passed).
