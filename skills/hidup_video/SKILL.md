@@ -6,6 +6,7 @@ Created 2026-12-08 at the creator's order: "supaya penonton merasa videonya hidu
 
 - Start when the user sends `/hidup`, asks to make a video "terasa hidup", or when any other video skill's production runs — this skill is a COMPANION OVERLAY on the host pipeline, never a replacement pipeline of its own.
 - Host skills keep ALL their own rules, gates, intake and flow unchanged in authority: `/motion` keeps its 5 SOP gates (this skill never bypasses a gate), `/roblox` + `/stickman` keep their two-step intake, `/gantipresenter` keeps its leak-check discipline. /hidup only ADDS a life layer + a life check inside the host's existing scene table and QC.
+- GATE POSITION (the creator's order, 2026-12-09: "semua skill harus ada Gate nya"): every host skill now runs its own five-gate system. /hidup itself stays an overlay with NO standalone gate — instead its items are mandatory content INSIDE the host's gates: the HIDUP line is specified at the host's scene-table/storyboard gate, life assets are cleared at the host's asset/production gates, and the HIDUP Check is a required item at the host's Final QC gate. An empty HIDUP line fails that host gate like any other missing item.
 - Core principle: **life lives BETWEEN the big actions.** A character who only moves when the plot moves, a world that only changes when the camera cuts, and a camera that glides like a robot all read as a dead diorama — however good the story is. The viewer must feel the place was already alive before the scene started and keeps living after it ends.
 
 ## The 5 life systems (every production, adapted per host below)
@@ -28,6 +29,7 @@ Created 2026-12-08 at the creator's order: "supaya penonton merasa videonya hidu
 - **Non-POV shots:** moves keep the host's easing rules, but start/stop with a hair of settle/overshoot like a real operator, not a perfect robotic ease.
 - **Fear states change the camera's body:** calm = drift minimal; tense = drift smaller but faster (held breath); panic/run = real shake allowed. State the camera's body state in the scene table for horror.
 - **Still-lock is the contrast, not the default:** absolute zero camera + zero world motion is reserved for silence/reveal beats. If everything is always still, stillness means nothing.
+- **Frontal explanation hold is a legitimate breathing exception (the creator, 2026-12-13: "angle kameranya loh"):** during a host skill's FRONTAL EXPLANATION ZOOM beat (diagram/board/label/screenshot held front-on, flat and upright, ~1.5–2 s), camera breathing drift STOPS for the hold — a drifting/skewing text surface fails readability, and the stillness reads as deliberate focus, not a dead camera. Life continues around it (character breath/blink at the frame edge, world ambient, foley/bed); drift resumes on the return to the story angle. This hold does NOT count against the HIDUP Check's 3-second dead-stretch rule.
 
 ### 4. Suara hidup berlapis — sound has distance and life
 - **Three layers, always:** (a) world bed — crickets/wind/room tone/market murmur, continuous across cuts inside one location; (b) mid life — distant motorbike, far voices, a rooster, dishes from a neighbour's house; (c) detail foley — the actual contacts in frame: footsteps on the actual surface, sarung/cloth rustle, wood creak of the pos, cup set down, pedal/chain on a bike.
@@ -64,8 +66,44 @@ A beat whose HIDUP line is empty fails the host's pre-render still/preview check
 5. **Prop-state check:** compare first and last still of each touched prop — its state must have evolved or stayed as the story left it, never reset.
 Report the HIDUP Check result honestly in delivery, one line, alongside the host's other QC results.
 
+## DELIVERY NARASI = ADEGAN (terkunci kreator 2026-12-25) — rujukan overlay
+
+Standar penuhnya terkunci kreator 2026-12-25 di skill host bernarasi;
+seksi ini hanya rujukan overlay, bukan duplikasi. Yang masuk kolom
+HIDUP dan HIDUP Check host: (a) **arah baca layar** — arah gerak
+dinilai dari layar penonton (membesar = maju, mengecil = mundur,
+menyamping = menjauh/mendekat); gerak menjauhi ancaman/sumber tidak
+boleh searah kamera sampai terbaca maju, dan QC antar-frame host
+memeriksa arah + perubahan skala di layar, bukan cuma kaki
+melangkah/bob; (b) **reaksi menerjemahkan arti** — jeda reaksi dan
+reaksi wajah/badan tokoh harus membuat penonton awam paham arti
+kejadian, bukan sekadar hidup. Beat hening terencana (musik duck/out,
+tokoh membeku, push-in pelan) adalah still-lock yang disengaja dan
+tidak dihitung stretch mati. Selebihnya ikut standar host.
+
 ## Limits and honesty
 
 - Life is seasoning, not the meal: if ambient motion competes with the actor, captions, or the object-zoom rule, the actor wins — dim/pause the world, never the story.
 - Keep it cheap: seeded loops and offsets, no per-frame unique animation for background life; if a life element would blow the render-time budget, say so at scene-table stage and pick a cheaper one.
 - Never claim a life element is in the video when it was cut or never built — the delivery line states what was actually used (breath/blink set, world motions, foley layers).
+
+## SEND DESTINATION RULE (the creator, 2026-12-13)
+After a finished video is delivered, the final send choice must name the DESTINATION, never a bare "Kirim": present each destination by name (e.g. **Kirim ke <Destination A>**, **Kirim ke <Destination B>**) plus **Jangan kirim** as the options. Each destination has its own webhook; never mix them up. Send only to the destination the creator picks, and report the HTTP status and post ID back.
+
+## Anti Slop & Kebijakan Platform
+
+Aturan bersama semua skill video dalam suite ini. Berlaku di setiap produksi, termasuk slate/seri full-auto, dan dicek di QC internal sebelum video dikirim/diposting. Bila ragu ada pelanggaran: perbaiki dulu atau laporkan — jangan kirim yang melanggar.
+
+**Anti slop:**
+- Setiap video wajib punya ide dan sudut cerita sendiri. Dilarang memakai template yang sama lalu hanya mengganti judul/teks — variasi harus nyata, bukan kosmetik.
+- Fakta dicek sebelum naskah dikunci. Klaim tidak boleh dikarang atau dilebih-lebihkan; bila ada sisi sebaliknya yang material, twist jujurnya wajib masuk naskah.
+- Kualitas visual dan suara wajib lolos QC gate yang berlaku di skill ini. "Yang penting upload" bukan standar — video asal jadi tidak dikirim.
+
+**Kebijakan platform (YouTube reused/inauthentic content dan aturan sejenis di platform lain):**
+- Dilarang reupload atau kompilasi karya orang lain. Referensi hanya untuk mempelajari prinsip, tidak pernah menyalin karakter, pose, set, naskah, atau kata-kata.
+- Dilarang aset berhak cipta: musik tak berlisensi, tekstur/aset game, logo brand palsu/tiruan. Musik dan SFX hanya CC0, berlisensi jelas, atau sintesis sendiri.
+- Video dalam satu slate/seri wajib bervariasi nyata — cerita, set, hook, dan struktur berbeda — agar tidak terbaca produksi massal templated (inauthentic content).
+- Bila visual/suara hasil AI dan platform mewajibkan disclosure, paket posting wajib menginstruksikan menyalakan label AI-info/AI-generated.
+- Judul, thumbnail, dan frame pertama tidak boleh clickbait kosong: yang dijanjikan harus benar-benar ada dan dibayar di dalam video.
+
+Sebagai overlay, aturan ini tidak menggantikan QC skill host: cek Anti Slop & Kebijakan Platform dijalankan di gate host, dan lapisan HIDUP tidak boleh dipakai menutupi video yang sebenarnya templated/kosong — gerakan ambient bukan pengganti ide dan cerita sendiri.

@@ -1,10 +1,24 @@
 # Video Presenter Replacement (Ganti Presenter Video)
 
+## GATE SYSTEM — semua skill pakai Gate (the creator's order, 2026-12-09: "semua skill harus ada Gate nya")
+
+SUPERSEDES any earlier "no gates / lighter flow / no five SOP gates" statement in this skill. This pipeline now runs the five named gates below, adapted to its own workflow (not copied blindly from /motion). Rules for every gate:
+- Run the gates IN ORDER and never skip, auto-approve, or bypass one. Present the gate package, then WAIT for the user.
+- The user answers with one of three statuses only: APPROVE, REVISE, or REGENERATE.
+- Work belonging to a later gate never starts before the current gate is APPROVED. A REVISE/REGENERATE re-presents that same gate, not the next one.
+- The existing ASSET GATE, Isaac Check, SEND CHECK and HIDUP overlay live INSIDE these gates (noted per gate below); they are never a reason to skip a gate.
+
+- **Gate 1 — Edit Concept Gate:** source video probed (ffprobe) and analysed; what gets replaced (presenter ranges, dub source: user's recording or TTS, subtitle plan) is presented and approved before any building.
+- **Gate 2 — Character Gate:** the animated mascot clip/variant is produced, verified on read-back frames (SEND CHECK applied) and approved by the user; mascot identity locked for the whole job.
+- **Gate 3 — Segment Map & Storyboard Gate:** the per-segment map — presenter-appearance map of the source, clean footage chosen per segment (plus substitutes/patches for presenter ranges), dub lines and subtitle timing — presented WITH storyboard images: one representative frame per segment (source frame + mascot composite preview) assembled as a storyboard sheet next to the map, and approved.
+- **Gate 4 — Production Gate:** the ASSET-CHECKLIST.md is fully ADA and the per-segment production spec is presented before the full edit render starts.
+- **Gate 5 — Final QC Gate:** frame-by-frame presenter-leak QC on the final file, posting package delivered with the video.
+
 ## Scope and trigger
 
 - Start this workflow when the user uploads an existing video and asks to replace its presenter with their mascot, or when the user sends the command `/gantipresenter` with a video.
 
-- Treat this as an edit of the original video, never as a motion graphics rebuild. Do not use Remotion, do not run the `/motion` intake checklist, and do not run the five SOP gates from the `motion_graphics_video` skill.
+- Treat this as an edit of the original video, never as a motion graphics rebuild. Do not use Remotion and do not run the `/motion` intake checklist or its SOP gates — instead this skill runs its OWN five adapted gates (see GATE SYSTEM below, added 2026-12-09 at the creator's order that ALL skills have gates; this supersedes the earlier no-gates rule for this skill).
 
 - Keep the original content footage as the visual source. Replace only the presenter, the spoken audio, and the subtitles, unless the user asks for more.
 
@@ -44,6 +58,17 @@ Applies to the generated mascot clip and the composite, checked on the clip's fr
 
 - Mute the generated clip audio. Loop the clip for the full duration of the edit, crop and scale it to fill the presenter panel, and tell the user plainly that the talking clip repeats on a loop.
 
+## FRAMEWORK PICKER (wajib di intake, terkunci kreator 2026-12-27)
+
+Picker overlay `framework_picker` (/framework) hanya berlaku di host ini
+bila naskah dub **ditulis ulang** (bukan terjemahan setia). Pada
+terjemahan setia: deklarasikan framework naskah sumber di intake
+(`FRAMEWORK: <nama> | Tujuan: <...> | Beat: <beat1 → beat2 → ...> | Alasan: <satu kalimat> | Durasi target: <...>`)
+dan jangan ubah struktur konten asli demi framework. Bila naskah memang
+ditulis ulang, pilih satu framework primer dari picker (8 framework:
+HIC, PREP, HEAR, IDEA, MAP, SIP, TELL, PASA) dan deklarasikan dengan
+format yang sama; payoff tetap menjawab hook, satu kesimpulan/CTA.
+
 ## Dub the narration in Indonesian
 
 - Write the Indonesian dub script from the original narration, split into numbered segments that follow the original topic flow, and save it beside the project files.
@@ -59,6 +84,7 @@ Applies to the generated mascot clip and the composite, checked on the clip's fr
 ## Build the edit
 
 - Stack the content footage in the top panel and the animated mascot clip in the presenter panel with `ffmpeg`, matching the source layout the user approved, and keep the output at the source resolution unless the user asks otherwise.
+- FRONTAL EXPLANATION ZOOM RULE (the creator, 2026-12-13: "angle kameranya loh"): when a segment's explanation material in the content footage/panel is readable text — diagram, chart, screenshot/UI, labelled board — present it FRONT-ON and flat: choose the source range/crop (or a punch-in crop) where that surface is square to frame, text upright and legible, held ~1.5–2 s, with the mascot presenter panel never covering the text. Source footage cannot be re-angled, so never fake frontality with a perspective warp that distorts the text: if every presenter-free range shows the material skewed 3/4, pick the least-skewed legible range or substitute footage and flag it honestly in delivery — a skewed-but-legible explanation panel is a named compromise, never silently passed as frontal.
 
 - Choose the content footage for each segment from ranges that are free of the original presenter. When a segment's matching source range contains the presenter, substitute other content footage from the same video instead and note the substitution in the delivery.
 
@@ -100,3 +126,24 @@ Companion skill `hidup_video` (`/hidup`) applies in full to every /gantipresente
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
 
 - If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+
+## SEND DESTINATION RULE (the creator, 2026-12-13)
+After a finished video is delivered, the final send choice must name the DESTINATION, never a bare "Kirim": present each destination by name (e.g. **Kirim ke <Destination A>**, **Kirim ke <Destination B>**) plus **Jangan kirim** as the options. Each destination has its own webhook; never mix them up. Send only to the destination the creator picks, and report the HTTP status and post ID back.
+
+## Anti Slop & Kebijakan Platform
+
+Aturan bersama semua skill video dalam suite ini. Berlaku di setiap produksi, termasuk slate/seri full-auto, dan dicek di QC internal sebelum video dikirim/diposting. Bila ragu ada pelanggaran: perbaiki dulu atau laporkan — jangan kirim yang melanggar.
+
+**Anti slop:**
+- Setiap video wajib punya ide dan sudut cerita sendiri. Dilarang memakai template yang sama lalu hanya mengganti judul/teks — variasi harus nyata, bukan kosmetik.
+- Fakta dicek sebelum naskah dikunci. Klaim tidak boleh dikarang atau dilebih-lebihkan; bila ada sisi sebaliknya yang material, twist jujurnya wajib masuk naskah.
+- Kualitas visual dan suara wajib lolos QC gate yang berlaku di skill ini. "Yang penting upload" bukan standar — video asal jadi tidak dikirim.
+
+**Kebijakan platform (YouTube reused/inauthentic content dan aturan sejenis di platform lain):**
+- Dilarang reupload atau kompilasi karya orang lain. Referensi hanya untuk mempelajari prinsip, tidak pernah menyalin karakter, pose, set, naskah, atau kata-kata.
+- Dilarang aset berhak cipta: musik tak berlisensi, tekstur/aset game, logo brand palsu/tiruan. Musik dan SFX hanya CC0, berlisensi jelas, atau sintesis sendiri.
+- Video dalam satu slate/seri wajib bervariasi nyata — cerita, set, hook, dan struktur berbeda — agar tidak terbaca produksi massal templated (inauthentic content).
+- Bila visual/suara hasil AI dan platform mewajibkan disclosure, paket posting wajib menginstruksikan menyalakan label AI-info/AI-generated.
+- Judul, thumbnail, dan frame pertama tidak boleh clickbait kosong: yang dijanjikan harus benar-benar ada dan dibayar di dalam video.
+
+Khusus skill ini: video sumber adalah karya orang lain — hasil edit hanya untuk penggunaan yang memang diizinkan pemiliknya, presenter asli tidak boleh tersisa, dan hasil tidak boleh diposting seolah karya original penuh tanpa hak atas footage sumbernya.

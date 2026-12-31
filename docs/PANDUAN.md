@@ -1,6 +1,6 @@
 # Panduan Penggunaan — Muse Video Skills
 
-Panduan lengkap berbahasa Indonesia untuk mendapatkan, memasang, dan memakai 7 skill produksi video di repo ini. README utama repo ini berbahasa Inggris; dokumen ini adalah pendalaman versi Indonesianya.
+Panduan lengkap berbahasa Indonesia untuk mendapatkan, memasang, dan memakai 18 skill produksi video di repo ini. README utama repo ini berbahasa Inggris; dokumen ini adalah pendalaman versi Indonesianya.
 
 ---
 
@@ -14,19 +14,30 @@ Skill adalah **buku panduan kerja (playbook)** yang dimuat Muse saat dibutuhkan.
 
 Analogi gampangnya: Muse adalah pekerjanya, skill adalah SOP-nya. Tanpa skill, Muse mengerjakan video dengan caranya sendiri yang berubah-ubah. Dengan skill, setiap video mengikuti alur dan standar yang sama.
 
-### Tujuh skill di repo ini
+### Delapan belas skill di repo ini
 
 | Perintah | Format video |
 |---|---|
-| `/roblox` | Video 3D gaya Roblox (Three.js): narasi POV orang pertama + dialog bersuara, pemeran blocky yang terkunci |
-| `/stickman` | Video stickman garis minimal yang digambar murni dengan kode (Canvas 2D), lengkap dengan sistem kamera 2D |
-| `/motion` | Video motion graphics penjelasan (Remotion): tipografi kinetik, vektor SVG orisinal, presenter maskot terkunci, 5 gerbang persetujuan |
-| `/onthel` | Video 3D gaya sepeda onthel: kampung kecil Indonesia, pengendara low-poly berproporsi manusia, sepeda klasik detail |
+| `/roblox` | Video 3D gaya Roblox (Three.js): narasi POV orang pertama + dialog bersuara, pemeran blocky yang terkunci, standar set padat ROBLOX PADAT (plastik blocky ber-studs, tiga lapis kedalaman — tekstur realistis adalah gagal QC), standar sinematografi SINEMATOGRAFI REVISI (kamera POV push-in, subjek utama pahlawan frame, reaksi badan wajib, cahaya berubah mengikuti emosi, tempo shot memendek), standar gerakan tokoh GERAKAN TOKOH SESUAI NARASI (gerakan per beat dimulai pada kata pemicu narasi, rig jalan real, sliding/gerakan generik gagal QC, cek gerakan antar-frame); kit set/properti Padat dibangun pakai Sculta (pabrik objek deklaratif, GLB watertight; studs massal tetap InstancedMesh) |
+| `/stickman` | Video stickman yang digambar murni dengan kode (Canvas 2D), dua mode: B1 garis minimal di kertas, B2 tokoh kartu berwarna di dunia berlayer |
+| `/motion` | Video motion graphics penjelasan (Remotion): tipografi kinetik, presenter maskot terkunci, 5 gerbang persetujuan, standar terkunci MOTION LOOP + HERO LOWPOLY (loop mulus + hero object 3D isometric padat kaya per adegan, tanpa card, tidak boleh terpotong); hero object dibangun pakai Sculta (Sculta-Pipe → GLB watertight, Three.js panggung/kamera/animasi) |
+| `/onthel` | Video 3D gaya sepeda onthel: kampung kecil Indonesia, pengendara low-poly berproporsi manusia, sepeda klasik detail; sepeda + kit kota dibangun pakai Sculta (GLB watertight) + tekstur/grain prosedural Three.js wajib |
 | `/hidup` | Lapisan "dunia hidup" (overlay) untuk skill lain: tokoh bernapas/berkedip, dunia bergerak sendiri, suara hidup, properti yang ingat keadaannya |
 | `/gantipresenter` | Mengedit video yang kamu unggah: presenter aslinya diganti maskot animasi 3D, plus dubbing Indonesia dan subtitle bakar |
 | `/color-pencil` | Video gaya gambar pensil warna di kertas: goresan bergetar, arsir, animasi line-boil — semuanya digambar dengan kode |
+| `/storybook` | Video storybook 2D flat: palet pastel, bentuk sederhana membulat, tokoh lucu terkunci, simbol visual, potongan melintang (cross-section), time-lapse pertumbuhan, subtitle karaoke |
+| `/asmr` | Klip ASMR fotorealistik gaya rekaman HP — hujan hanya satu kategori trigger, selain enam keluarga suara alam lain (ombak, sungai/air terjun, hutan pagi, api unggun, sawah/angin, malam desa), tapping/potong sabun, dan suara masak: adegan kampung dan alam Indonesia, tanpa teks, audio trigger natural tanpa musik, gerak kamera mengikuti makna judul |
+| `/mini-cooking` | Video miniature cooking fotorealistik — semua alat masak mini seukuran mainan, bahan-bahan ukuran asli di sebelahnya sebagai pembanding skala, bahan yang kebesaran masuk sebagai potongan kecil di sebelah bahan utuhnya, telur dipecah ke mangkuk normal lalu disendok, cairan lewat sendok kecil, langkah masak mengikuti urutan resep asli, masakan baru dihidangkan di wadahnya paling terakhir setelah matang |
+| `/tilt-shift` | Video efek tilt-shift miniature — kampung, kota, pasar, atau pelabuhan dari sudut tinggi dibuat terlihat seperti maket mainan: satu pita tajam tipis mengikuti subjek utama, blur bergradasi halus ke atas-bawah, saturasi naik seperti cat maket, push-in pelan, gambar perbandingan asli vs tilt-shift sebagai bukti QC; termasuk mode shift untuk koreksi perspektif arsitektur |
+| `/tinybuild` | Video miniature full-build construction ASMR — bangunan mini apa pun (rumah kampung, kabin gunung, mercusuar, toko roti, bengkel) dibangun dari lahan kosong sampai payoff berpenghuni dalam 60–80 detik, delapan segmen tahap-per-cut, isyarat skala tangan raksasa, kausalitas terlihat wajib (lampu menyala hanya setelah fixture terpasang, listrik tersambung, dan saklar ditekan), audio ASMR kontak natural tanpa musik/narasi |
+| `/diorama` | Video diorama 3D low-poly full-scene, render 100% lokal pakai kode (nol kuota generate AI): satu dunia mini utuh padat-kaya — bendungan, jembatan, gunung berapi, kota tua, pelabuhan, landmark Indonesia lain — dijelajahi kamera aerial pan/zoom mengikuti narasi edukasi, judul kinetik + subtitle stiker kata-per-kata gaya /motion, label pill fakta, tanpa watermark pojok; objek kotak-kotak polos gagal QC, fakta diverifikasi, lima gerbang |
+| `/kolase` `/bongkar` `/gamejadul` `/simrumah` | Empat style pack animasi bernama sendiri di standar 3D real: Kolase Fakta (meja arsip, peta pop-up, benang merah), Bongkar Tuntas (exploded view benda nyata berlabel utuh), Misi Kampung (3D low-poly jadul padat + HUD misi), Sim Rumah Tangga (rumah cutaway memenuhi frame + bar kebutuhan); objek mirip benda aslinya, mesh padat kaya, gate anti-cacat storyboard |
+| `/bedah` | Explainer landscape 16:9 bedah objek render-by-code: satu hero object/mesin/kendaraan 3D utuh di lingkungan minimalnya di-orbit kamera dan dibedah per bab — hook skala, dimensi garis ukur beranimasi, bagian luar terlabel, mekanisme bergerak, bagian tersembunyi/bawah permukaan, cutaway interior dollhouse, recap profil semua label; label pill + garis penunjuk menempel komponen, subtitle terbakar sinkron klausa, objek mirip benda aslinya mesh padat bertekstur, gate anti-cacat storyboard, mastering -14 LUFS |
+| `/render` | Overlay rendering + mastering untuk semua video render-by-code: scene/color management Three.js, satu sumber bayangan bernama, contact shadow, kamera, juice, variasi set seeded, budget SwiftShader, mastering -14 LUFS, QC gaya playtest |
+| `/framework` | Overlay picker framework narasi untuk semua skill bernarasi: pilih satu dari 8 framework naskah (HIC, PREP, HEAR, IDEA, MAP, SIP, TELL, PASA) dari tujuan video sebelum naskah ditulis, deklarasi `FRAMEWORK:` wajib di intake, penanda beat di tabel scene host, template kalimat + timing per beat, QC payoff-menjawab-hook; companion overlay seperti /hidup dan /render, tidak menggantikan skill host; cheat sheet PDF di `skills/framework_picker/examples/` |
+| (bukti gaya) | Buktikan gaya baru/adaptasi dengan satu contoh pendek di standar penuh untuk dinilai kreator sebelum dikunci/dibatch/diposting; placeholder flat = bukti gagal |
 
-Keenam skill pembuat video berbagi pola yang sama: **checklist berkode → persetujuanmu → tabel scene → produksi → QC → paket posting**. Detail polanya ada di bagian 3.
+Skill-skill pembuat video berbagi pola yang sama: **checklist berkode → persetujuanmu → tabel scene → produksi → QC → paket posting**. Detail polanya ada di bagian 3.
 
 ---
 
@@ -43,7 +54,7 @@ Keenam skill pembuat video berbagi pola yang sama: **checklist berkode → perse
 1. **Unduh repo ini.** Pilih salah satu:
    - Clone: `git clone <alamat-repo-ini>` di folder mana pun, atau
    - Download ZIP dari halaman GitHub repo ini lalu ekstrak.
-2. **Salin folder skill yang kamu mau.** Di dalam repo ada folder `skills/` berisi 7 folder skill. Salin folder yang kamu butuhkan (boleh semuanya) ke direktori custom skills di workspace Muse-mu:
+2. **Salin folder skill yang kamu mau.** Di dalam repo ada folder `skills/` berisi 18 folder skill. Salin folder yang kamu butuhkan (boleh semuanya) ke direktori custom skills di workspace Muse-mu:
    ```
    ~/workspace/custom-skills/
    ```
@@ -89,6 +100,18 @@ Yang perlu kamu siapkan: judul/topik, pilihan pada checklist, dan persetujuan di
 
 **Alurnya:** checklist berkode (tema, format naskah POV + dialog, durasi, musik, pemeran) → tabel scene → render 3D (Three.js) → QC → video + paket posting. Pemeran dan suaranya terkunci antarvideo, jadi serimu konsisten. Musik latar sesuai tema wajib ada.
 
+**Standar setnya terkunci ROBLOX PADAT:** dunianya tetap Roblox beneran — blocky, plastik flat, studs di permukaan — tapi set-nya padat tiga lapis kedalaman (props di foreground, warung/tiang kabel/jemuran di tengah, deretan rumah berjendela menyala + kabut di belakang), lighting sinematik, dan latar yang hidup. Tekstur realistis (serat kayu, bata, tanah kotor) justru gagal QC di skill ini, karena begitu teksturnya kaya, hasilnya berhenti terlihat seperti Roblox. Kayanya di kepadatan dan atmosfer, bukan di tekstur.
+
+**Standar sinematografinya terkunci SINEMATOGRAFI REVISI:** kamera adalah mata penonton — POV over-shoulder/FPV dengan push-in pelan mendekati sumber tegang/kagum, bukan wide statis berulang dari sudut yang sama. Subjek yang dijanjikan judul (hantu, kunang-kunang, objek rahasia) wajib tampil besar dan terbaca jelas minimal satu beat ikonik. Setiap beat emosi wajib dibaca dari reaksi badan (mundur, menempel dinding, menutup mulut, tersentak), bukan cuma ekspresi wajah. Cahaya berubah mengikuti emosi — lampu mati bertahap di horor, cahaya subjek menerangi wajah di edukasi — dan tempo shot memendek menjelang puncak. Diagnosisnya: kamera terlalu jauh membunuh rasa takut di horor dan rasa kagum di edukasi.
+
+**Standar gerakan tokohnya terkunci GERAKAN TOKOH SESUAI NARASI:** bukan cuma kamera yang bergerak — tokoh di dalamnya wajib melakukan apa yang narasinya bilang, dimulai tepat pada kata pemicunya (narasi "mundur" = tokoh mundur pada kata itu; "menoleh" = kepala dan badan menoleh; "tangan gemetar membuka pintu" = tangan gemetar menyentuh gagang). Rig gerakannya wajib real: siklus jalan ayunan kaki–lengan berlawanan, bob badan, kesan berat, akselerasi–deselerasi, reaksi mengalir berurutan — bergeser tanpa langkah (sliding), lengan kaku, atau gerakan generik yang tidak nyambung narasi adalah gagal QC. Tabel scene wajib kolom "Gerakan Tokoh + Kata Pemicu" per beat, dan QC memeriksa gerakan antar-frame dari MP4 final, bukan frame diam saja — frame diam yang benar tidak meloloskan gerakan yang salah.
+
+**Kamus kameranya terkunci KAMUS KAMERA EMOSI (2026-12-21):** aturan kamera lama bilang kamera harus bergerak; kamus ini bilang gerakan MANA untuk emosi APA — pull-back (karakter mengecil: sendirian, ditinggal, kalah), pan/tracking mengikuti arah pandang, tilt naik dari bawah ke muka (berkuasa/mengancam, sekali per video di klimaks), crash zoom dihentak ke muka (kaget, maks 2x video panjang), Hitchcock zoom (muka tetap, background meregang: dunia berubah, 1x per judul), crane naik membuka set (lega, titik balik, reveal akhir). Setiap gerakan wajib terikat emosi narasi dan dimulai pada kata pemicunya — tabel scene wajib kolom "Gerakan Kamera + Emosi + Kata Pemicu" — dan diverifikasi antar-frame dari MP4 final. Kamus yang sama berlaku dengan dosis berbeda di `/stickman` (versi punchline/reveal), `/onthel` (tracking/pan/crane dominan), dan `/diorama` (versi aerial saja; crash zoom dan Hitchcock zoom dilarang merusak rasa maket).
+
+**Tema barunya terkunci 2I Aturan Dunia / Plot Twist (2026-12-29):** tema kesembilan /roblox, dipilih di checklist Gate 1 item 2 (2J sekarang Rekomendasi Muse) — bukan skill atau gate baru. Rumusnya: satu aturan absurd dinyatakan di hook dengan bukti visual di frame-1 (mis. setiap bilang "nanti saja", bayangan tertinggal satu langkah) → bukti kecil lalu eskalasi terukur antar-lokasi → ambang eksplisit yang ditunggu penonton → reveal yang membalik makna aturan (yang terlihat hukuman ternyata seleksi/peta/kunci) dengan dunia kedua yang kontras → payoff satu aksi nyata → twist penutup berupa aturan baru yang mulai bekerja di detik terakhir. Default 60–90 detik, POV tokoh utama + dialog bersuara. Aturan dan reveal wajib orisinal tiap judul; yang diadaptasi dari referensi hanya rumusnya. QC menolak beat yang parameternya berubah tidak terbaca, reveal-nya tidak terbaca bisu, atau twist penutupnya tidak terlihat.
+
+**Pabrik objeknya Sculta (terkunci 2026-12-19):** kit set dan properti Padat dibangun pakai **Sculta**, mesin modeling 3D open-source untuk AI agent — skrip deklaratif Sculta-Pipe dievaluasi jadi GLB yang terverifikasi watertight per part, lalu dimuat Three.js. Sculta menggantikan peran Blender *membangun* objek; tokoh, rig, gerakan, kamera, dan render tetap pipeline Three.js. Syarat teknisnya: studs massal tetap InstancedMesh dan part statis digabung seperlunya, supaya render tidak lebih berat dari standar Padat. Lisensinya GPL, dipakai sebagai tool terpisah; bila bentuk tertentu gagal di Sculta, fallback bangun manual di Three.js dan komprominya dilaporkan jujur.
+
 **Contoh percakapan:**
 
 ```
@@ -101,11 +124,11 @@ Kamu:  gas
 Muse: (mengirim tabel scene untuk persetujuan)
 ```
 
-### 3.2 `/stickman` — video stickman garis minimal
+### 3.2 `/stickman` — video stickman dua mode (B1 kertas / B2 kartu di dunia)
 
 **Sintaks:** `/stickman <judul atau topik>`
 
-**Alurnya:** sama seperti `/roblox` (checklist dua langkah), tapi gambarnya 2D: stickman digambar dengan kode di atas "kertas", dengan sistem kamera 2D (wide / medium / close-up / macro). Cocok untuk cerita dan penjelasan yang ringan dan cepat diproduksi. Untuk video panjang ada gerbang pratinjau singkat sebelum render penuh.
+**Alurnya:** sama seperti `/roblox` (checklist dua langkah), tapi gambarnya 2D dan digambar murni dengan kode. Di checklist ada pilihan gaya visual: **8A B1 Kertas** (stickman garis minimal di atas "kertas", teks adegan tulisan tangan) atau **8B B2 Kartu di Dunia** (tokoh kartu berwarna di dunia berwarna berlayer, caption bold 1–3 kata, kamera tidak pernah diam — dosis geraknya menyesuaikan ruang: eksterior bergerak terus, interior push-in pendek + hold sunyi + satu pull-back reveal). Keduanya memakai sistem kamera 2D yang sama (wide / medium / close-up / macro). Cocok untuk cerita dan penjelasan yang ringan dan cepat diproduksi. Untuk video panjang ada gerbang pratinjau singkat sebelum render penuh.
 
 **Contoh percakapan:**
 
@@ -122,19 +145,23 @@ Muse: (mengirim tabel scene untuk persetujuan)
 
 **Sintaks:** `/motion <judul>`
 
-**Alurnya berbeda dan paling ketat.** Setelah checklist awal (format, genre, durasi, palet warna, gaya visual), produksi melewati **5 gerbang persetujuan (SOP gates)** — dan Muse **tidak boleh** melewati satu pun tanpa persetujuanmu:
+**Semua skill sekarang memakai sistem gerbang (gate)** — masing-masing 5 gerbang yang disesuaikan dengan pipelinenya, dan Muse **tidak boleh** melewati satu pun tanpa persetujuanmu (jawabanmu di tiap gerbang: setuju / revisi / buat ulang). Untuk `/motion`, setelah checklist awal berkode (format, genre, durasi, palet warna, gaya visual), gerbangnya adalah:
 
 1. **Gate Story** — cerita/naskah disetujui dulu.
 2. **Gate Character** — desain presenter maskot dikunci (maskot tidak digambar ulang di tengah jalan).
-3. **Gate Storyboard** — panel demi panel disetujui.
+3. **Gate Storyboard** — khusus `/motion` cukup **satu gambar preview** (satu still scene yang mewakili) + catatan shot per panel, karena panggungnya statis dan sama di semua scene. Skill lain menampilkan **gambar storyboard lengkap** (satu still per scene) di gerbang ini.
 4. **Gate Production** — keputusan produksi akhir (termasuk sumber suara: rekaman suaramu sendiri atau TTS — Muse wajib jujur soal ini).
 5. **Gate Final QC** — hasil akhir ditonton dan diperiksa sebelum dinyatakan selesai.
 
 Di setiap gerbang kamu bisa menjawab setuju, minta revisi, atau minta dibuat ulang. Cocok untuk video penjelasan yang hasilnya harus rapi dan terkontrol penuh.
 
+**Standar terkunci MOTION LOOP + HERO LOWPOLY (2026-12-17, spesifikasi hero final 2026-12-18):** setiap video /motion dirancang **loop mulus** — naskahnya melingkar (kalimat terakhir menggantung menyambung balik ke hook pertama), frame pertama adalah **poster highlight penuh** (headline blok warna + hero besar + presenter, bukan frame kosong) dan frame terakhir kembali ke komposisi yang sama, musiknya periodik menyambung tanpa hening mati; QC akhir membandingkan frame pertama vs terakhir dan memutar versi 2x sambung. **Hero object tiap adegan wajib objek 3D isometric beneran yang padat dan kaya** — dibangun sebagai geometri 3D asli (Three.js/Blender), **bukan image generated**, kamera isometric (ortografik, yaw ±45°, pitch ±35°), banyak detail kecil terbaca, properti pendukung berlapis, pencahayaan sinematik. Hero **tidak dibungkus card** apa pun: objek langsung berdiri di panggung **Kertas Grid** dengan bayangan tanah lembut, chip label melayang boleh dipakai. **Animasi hero bebas** — blob/squash-stretch, berputar, floating, terserah yang cocok — syaratnya periodik agar loop menyambung. **Hero tidak boleh terpotong**: wajib muat utuh dengan margin aman di semua frame, di sudut putaran dan puncak animasi mana pun, termasuk chip labelnya; terpotong di satu frame saja gagal QC. Kontras gaya latar-vs-hero wajib: hero flat 2D, painterly, atau image-generated adalah gagal QC. Yang berubah hanya wujud hero — **tipografi kinetik dan semua aturan /motion lain tetap** seperti sebelumnya. Video yang sudah terproduksi dan terjadwal dengan standar lama tidak dibuat ulang; standar ini berlaku mulai produksi /motion berikutnya.
+
 **Contoh percakapan:**
 
 ```
+**Pabrik objeknya Sculta (terkunci 2026-12-19):** hero object 3D isometric di atas dibangun pakai **Sculta** — skrip deklaratif Sculta-Pipe dievaluasi jadi GLB watertight (part bernama, material ikut terbawa), lalu Three.js menjadi panggung Kertas Grid, kamera isometric, animasi periodik, dan chip label melayangnya. Aturan hero tidak berubah (padat kaya, tanpa card, tidak boleh terpotong, bukan image generated); yang berubah hanya cara objeknya dibangun. Sculta berlisensi GPL dan dipakai sebagai tool terpisah, bukan untuk rig/animasi/render scene; fallback manual Three.js bila bentuk tertentu gagal, dengan kompromi dilaporkan jujur.
+
 Kamu:  /motion Cara Kerja VPN
 Muse: (checklist: format, genre, durasi, palet, gaya visual)
 Kamu:  (menjawab pilihan)
@@ -148,7 +175,9 @@ Muse: GATE 2 — CHARACTER: ...
 
 **Sintaks:** `/onthel <judul atau topik>`
 
-**Alurnya:** meniru pola ringan `/roblox` (satu checklist berkode, satu tabel scene), tapi dunia dan tokohnya berbeda total: kampung kecil Indonesia, pengendara berproporsi manusia, dan sepeda onthel klasik yang detail (roda berjari-jari berputar, pedal dan kaki sinkron). Cocok untuk cerita keseharian, nostalgia, dan keliling kampung.
+**Alurnya:** meniru pola `/roblox` (checklist berkode, lalu tabel scene + gambar storyboard di gerbangnya masing-masing — total 5 gerbang persetujuan), tapi dunia dan tokohnya berbeda total: kampung kecil Indonesia, pengendara berproporsi manusia, dan sepeda onthel klasik yang detail (roda berjari-jari berputar, pedal dan kaki sinkron). Standar lingkungannya terkunci **SET KAYA PENUH**: hanya pengendara dan sepeda yang stylized, sedangkan set wajib kaya detail, bertekstur, dan berlapis kedalaman (warung ber-spanduk terbaca, rumah genteng, jemuran, tiang listrik berkabel, kelapa detail, sawah berpetak dengan rumpun padi beneran) — permukaan flat, tanaman kerucut, rumah kotak, dan langit polos adalah gagal QC. Cocok untuk cerita keseharian, nostalgia, dan keliling kampung.
+
+**Pabrik objeknya Sculta (terkunci 2026-12-19):** sepeda onthel dan kit kota dibangun pakai **Sculta** — skrip deklaratif Sculta-Pipe dievaluasi jadi GLB watertight (rangka melengkung dan roda jari-jari cross-laced lolos tes), lalu dimuat Three.js. Karena Sculta tidak punya UV/tekstur, **tekstur/grain prosedural di Three.js wajib** pada permukaan besar agar SET KAYA PENUH tetap lolos; set flat-color tetap gagal QC. Rider, rig pedal-kaki, kamera, dan cahaya tetap Three.js. Sculta berlisensi GPL, dipakai sebagai tool terpisah; fallback manual bila bentuk tertentu gagal.
 
 **Contoh percakapan:**
 
@@ -215,17 +244,167 @@ Kamu:  1A 2B
 Muse: (mengirim tabel scene untuk persetujuan)
 ```
 
-### 3.8 Contoh hasil nyata — satu contoh terbaik per skill
+### 3.8 `/storybook` — video storybook 2D flat
+
+**Sintaks:** `/storybook <judul atau topik>`
+
+**Alurnya:** lima gerbang persetujuan (Story → Character → Storyboard berupa lembar gambar per scene → Production/Preview → Final QC), tidak pernah dilewati atau disetujui otomatis. Gayanya: palet pastel, bentuk sederhana membulat, lingkungan bersih tidak ramai, tokoh lucu minim detail dengan penanda identitas dan warna yang terkunci antar-scene, simbol visual yang jelas (matahari, bukit, rumah, jalan, properti), potongan melintang untuk penjelasan, dan kompresi waktu time-lapse untuk pertumbuhan/penuaan. Hook di 1–3 detik pertama, satu beat tiap 5–8 detik, kamera zoom/pan pelan dengan easing dan parallax — tidak pernah diam kaku. Subtitle dibakar dengan highlight karaoke, SFX wajib berlisensi CC0, dan materi penjelasan yang bisa dibaca ditampilkan frontal tegak lurus 1,5–2 detik. Cocok untuk cerita dan edukasi yang lembut dan ramah anak/keluarga.
+
+**Contoh percakapan:**
+
+```
+Kamu:  /storybook Siklus Hidup Kupu-Kupu
+Muse: (checklist berkode, lalu GATE 1 — STORY: naskah per scene)
+Kamu:  APPROVE
+Muse: GATE 2 — CHARACTER: (desain tokoh terkunci untuk persetujuan)
+```
+
+### 3.9 `/asmr` — klip ASMR fotorealistik (hujan, alam, tapping, masak)
+
+**Sintaks:** `/asmr <tema atau jumlah>`, misalnya `/asmr 6 video acak`, `/asmr sawah mendung`, `/asmr malam atap seng`.
+
+**Alurnya berbeda dari skill cerita:** ini produksi klip suasana, bukan narasi. Tanpa detail, Muse menawarkan checklist intake singkat (jumlah, adegan, intensitas hujan, waktu, kamera, durasi) — balas kode atau `gas` untuk rekomendasi bawaan. Maksimal 6 video per pesan. Aturan kerasnya: **tanpa teks sama sekali** (tidak ada papan nama/poster/watermark — teks adalah sumber artefak AI paling gampang ketahuan), **tanpa orang dan hewan**, cuaca konsisten (langit mendung kelabu saat hujan deras), dan targetnya terlihat seperti rekaman HP asli, bukan sinematik AI. Gerak kamera mengikuti makna judul: judul aktivitas/gerak (marathon, mendaki, berjalan) memakai kamera POV maju seperti mata pelakunya, judul landscape memakai pan pelan, judul adegan diam memakai kamera diam handheld halus. Audio adalah suara hujan natural — tidak ada narasi, subtitle, atau musik. Hasil melewati QC frame+audio, dan Muse **berhenti di persetujuanmu**: tidak pernah memposting atau mengirim ke mana pun tanpa persetujuan eksplisit.
+
+**Contoh percakapan:**
+
+```
+Kamu:  /asmr 3 video acak
+Muse: (checklist intake singkat: jumlah, adegan, intensitas, waktu, kamera, durasi)
+Kamu:  gas
+Muse: (memproduksi 3 klip, QC frame+audio, lalu mengirim hasilnya untuk persetujuan)
+```
+
+### 3.10 `/mini-cooking` — masak mini, bahan ukuran asli
+
+**Sintaks:** `/mini-cooking <menu>`, misalnya `/mini-cooking nasi goreng`, `/mini-cooking sate 15 detik`, `/mini-cooking mie goreng 30 detik`.
+
+**Aturan skalanya yang terkunci:** semua alat masak mini seukuran mainan, tapi bahan-bahannya **ukuran asli** dan ditampilkan di sebelah alatnya sebagai pembanding skala — bahan tidak pernah ikut diskala mini, karena kalau ikut mini hasilnya cuma kelihatan seperti masak biasa yang di-zoom. Kalau bahan kebesaran, potongan kecilnya ditampilkan di sebelah bahan utuhnya dan hanya potongan kecil itu yang masuk ke wajan mini. Telur dipecah dan dikocok di mangkuk ukuran normal dulu, baru disendok sedikit-sedikit; minyak dan kecap dituang ke sendok kecil dulu, tidak pernah langsung dari botol normal ke wajan mini. Langkah masaknya mengikuti urutan resep asli (bumbu ditumis dulu, telur, bahan utama, bumbu cair belakangan), dan masakan **baru dihidangkan di wadahnya paling terakhir setelah benar-benar matang** — hasil jadi tidak dipamerkan di awal. Produksinya per segmen langkah (15 detik = 3 segmen, 30 detik = 5–6 segmen) dengan set dapur yang dikunci supaya kompor dan wajan mini tidak berubah bentuk antar-segmen, melewati lima gerbang persetujuan, dan berhenti di persetujuanmu sebelum posting.
+
+**Contoh percakapan:**
+
+```
+Kamu:  /mini-cooking nasi goreng 15 detik
+Muse: (checklist intake: menu, durasi, audio, teks langkah, sajian akhir)
+Kamu:  gas
+Muse: (Gate 1 resep berurutan → Gate 2 set terkunci → Gate 3 tabel langkah + storyboard → produksi per segmen → QC frame final → hasil untuk persetujuan)
+```
+
+### 3.11 `/tilt-shift` — dunia nyata jadi maket mainan
+
+**Sintaks:** `/tilt-shift <subjek>`, misalnya `/tilt-shift kampung dari atas`, `/tilt-shift pasar pagi 10 detik`, `/tilt-shift pelabuhan sore`.
+
+**Cara kerjanya:** tilt-shift aslinya dua gerakan lensa khusus — *shift* mengoreksi perspektif gedung, *tilt* memiringkan bidang fokus. Skill ini memakai tilt untuk efek miniature: subjek diambil dari sudut tinggi, satu pita tajam tipis diletakkan tepat di subjek utama (jalan, lapak pasar, dermaga), blur memudar bergradasi halus ke atas dan ke bawah pita itu, saturasi dinaikkan seperti cat maket, lalu kamera push-in sangat pelan. Otak membaca blur tipis itu sebagai objek kecil yang difoto dari dekat, jadi kampung beneran pun terasa seperti diorama. Efeknya dibuat di post-production dari gambar dasar yang tajam menyeluruh (bukan blur hasil generate, supaya pita tajamnya terkendali), selalu disertai gambar perbandingan asli vs tilt-shift sebagai bukti, dan melewati lima gerbang persetujuan. Bisa juga dipakai sebagai preset establishing shot di dalam produksi skill lain.
+
+**Contoh percakapan:**
+
+```
+Kamu:  /tilt-shift kampung dari atas 10 detik
+Muse: (checklist intake: subjek, durasi, gerakan kamera, sumber gambar, audio, label teks)
+Kamu:  gas
+Muse: (Gate 1 subjek + posisi pita tajam → Gate 2 gambar dasar → Gate 3 storyboard + perbandingan → produksi efek → QC frame final → hasil untuk persetujuan)
+```
+
+### 3.12 `/tinybuild` — bangunan mini dibangun dari nol
+
+**Sintaks:** `/tinybuild <bangunan>`, misalnya `/tinybuild rumah kampung di tepi danau`, `/tinybuild mercusuar`.
+
+**Cara kerjanya:** satu bangunan mini dibangun utuh dari lahan kosong sampai payoff berpenghuni dalam 60–80 detik, delapan segmen tahap-per-cut (lahan/material → fondasi → lantai/rangka → dinding → rangka atap → penutup atap → detail/fixture → lanskap/payoff), dengan tangan raksasa sebagai isyarat skala. Kausalitas wajib terlihat: lampu hanya menyala setelah fixture terpasang, listrik tersambung, dan saklar ditekan — berlaku sama untuk api dan air. Audio ASMR kontak natural tersinkron gerakan, tanpa musik dan tanpa narasi, QC Gate A–H.
+
+### 3.13 `/diorama` — dunia mini utuh, render lokal nol kuota
+
+**Sintaks:** `/diorama <subjek>`, misalnya `/diorama Bendungan Cirata`, `/diorama Jembatan Barelang`, `/diorama Gunung Bromo`.
+
+**Cara kerjanya:** berbeda dari /motion yang hero object-nya di tengah panggung, /diorama membangun **satu dunia mini utuh** sebagai geometri 3D dari kode — bendungan, jembatan, gunung berapi, kota tua, pelabuhan, atau landmark Indonesia lain — lalu kamera aerial pan/zoom/putar pelan menjelajahinya mengikuti narasi edukasi (sejarah → pembangunan → jadi → fungsi → sekarang → penutup). Seluruhnya dirender lokal pakai kode: nol kuota generate video/image AI, yang membatasi hanya waktu render. Objek wajib **padat dan kaya** — pohon bertajuk berlapis rapat, terrain berkontur, bangunan berdetail permukaan, kilau air lembut, bayangan di bawah objek; dunia yang terbaca kotak-kotak polos gagal QC. Teks mengikuti gaya /motion: judul kinetic word-pop, subtitle stiker kata-per-kata sinkron narasi, label pill fakta melayang, dan **tanpa tulisan/watermark di pojok kanan bawah**. Setiap angka fakta diverifikasi dari sumber tepercaya sebelum produksi. Lima gerbang persetujuan, berhenti di approval kreator sebelum posting.
+
+**Contoh percakapan:**
+
+```
+Kamu:  /diorama Jembatan Barelang
+Muse: (Gate 1 subjek + judul hook + fakta terverifikasi + naskah per adegan)
+Kamu:  APPROVE
+Muse: (Gate 2 daftar aset dunia → Gate 3 storyboard still per adegan → produksi render lokal → QC frame final → link download untuk persetujuan)
+```
+
+### 3.14 `/kolase` `/bongkar` `/gamejadul` `/simrumah` — empat style pack animasi
+
+**Sintaks:** `/kolase <topik fakta>`, `/bongkar <benda>`, `/gamejadul <misi>`, `/simrumah <rutinitas>` — misalnya `/kolase kenapa Barelang punya enam jembatan`, `/bongkar isi dalam HP`, `/gamejadul antar galon ke warung`, `/simrumah masak pagi sebelum kerja`.
+
+**Cara kerjanya:** satu skill (`animation_style_packs`) berisi empat gaya animasi vertikal render-by-code bernama sendiri, semuanya di standar 3D real yang sama: objek harus mirip benda aslinya (siluet, bagian-bagian, material, dan skala terbaca sebagai benda itu), mesh padat kaya bertekstur — kubus polos, bentuk datar, dan placeholder adalah gagal QC, bukan draft. **`/kolase` Kolase Fakta** menjelaskan fakta/sejarah/geografi di meja arsip nyata: kertas robek berlapis, peta pop-up 3D, benang merah menggambar rute, stabilo menyorot kata kunci, stempel penutup. **`/bongkar` Bongkar Tuntas** membedah benda nyata jadi komponennya (layar, board ber-chip, baterai, modul kamera) dengan label bernomor yang utuh terbaca, lalu merakitnya kembali. **`/gamejadul` Misi Kampung** adalah 3D low-poly rasa game konsol lama: tokoh menjalankan misi fisik di kampung padat, lengkap dengan HUD panel objektif, bintang wanted, dan radar. **`/simrumah` Sim Rumah Tangga** menampilkan rumah cutaway dua ruang yang memenuhi frame, tokoh menjalani rutinitas dengan kontak tangan–prop nyata, kristal di atas kepala, dan bar kebutuhan yang naik-turun. Keempatnya memakai overlay `/render` (3.15) secara wajib, storyboard still per shot di-QC sebelum render penuh, narasi harus terlihat di gambar pada beat-nya, mastering audio -14 LUFS, dan berhenti di approval kreator sebelum posting. Bukti patokan 5 detik tiap gaya ada di folder `examples/` (file `*-bukti-5detik.mp4`).
+
+**Contoh percakapan:**
+
+```
+Kamu:  /bongkar isi dalam HP
+Muse: (konfirmasi singkat: pack, durasi target, bahasa, channel tujuan)
+Kamu:  gas
+Muse: (tabel scene per beat + kolom RENDER → storyboard stills + anti-cacat gate → render penuh → QC frame final → paket posting + link download untuk persetujuan)
+```
+
+### 3.15 `/render` — overlay rendering + mastering untuk semua video render-by-code
+
+**Sintaks:** `/render` untuk memanggilnya langsung, atau otomatis sebagai overlay di setiap produksi video render-by-code (skill yang gambarnya dirender dari kode, misalnya /roblox, /onthel, /motion, /stickman, /diorama, style pack 3.14, dan /bedah 3.17).
+
+**Cara kerjanya:** ini companion overlay seperti `/hidup` — ia menambah, tidak menggantikan, gate/intake/cast lock skill host. Yang ditambahkannya: standar scene setup dan color management Three.js, material/lighting dengan **satu sumber bayangan bernama** per lokasi plus contact shadow di semua titik sentuh, kamera push-in/look-ahead/shake, game-feel/juice per tier, shader murah yang muat budget render software (SwiftShader, tanpa GPU), variasi set prosedural seeded, mastering audio **-14 LUFS ±1 / true peak ≤-1 dBTP** terukur dari file final, dan QC gaya playtest. Di tabel scene host, setiap beat wajib punya baris `RENDER: rasa→keputusan · key light bernama · kamera · tier juice · seed/set` — baris RENDER kosong berarti gate storyboard gagal, sama seperti baris HIDUP kosong. Storyboard stills harus lolos anti-cacat gate (objek terbaca sebagai benda aslinya, hero utuh dengan margin aman, label utuh terbaca di ukuran HP) sebelum render penuh, dan QC final melaporkan angka produksi dengan jujur: resolusi internal, waktu render per frame, seed, dan keterbatasan yang tersisa. Bila bentrok dengan aturan terkunci skill host (format/resolusi master, identitas visual, dosis kamera), aturan host yang menang — overlay ini menaikkan standar render di dalam identitas host, bukan mengubahnya. Skill generate-AI (/asmr, /mini-cooking, /tilt-shift) tidak termasuk overlay ini kecuali kreator memanggil `/render` sendiri.
+
+### 3.16 Bukti gaya (style proof) — gaya baru dibuktikan dulu, baru dikunci
+
+**Sintaks:** tidak ada command khusus; skill `video_style_proof` berjalan saat kamu membawa gaya, standar render, atau set aset baru/adaptasi — misalnya "coba gaya kolase kayak referensi ini" atau "adaptasi teknik dari repo animasi itu".
+
+**Cara kerjanya:** sebelum gaya baru dikunci jadi skill, dibatch, atau diposting, Muse membuktikan **satu contoh pendek di standar kualitas penuh** yang berlaku (bukan versi murah): render lewat pipeline asli, objek padat bertekstur dan mirip benda aslinya, narasi dan gambar sepakat per beat, frame final dicek di ukuran tampil sebenarnya. Placeholder flat dan bentuk polos adalah bukti yang gagal, bukan draft — kecepatan tidak menurunkan standar. Contoh itu dikirim sebagai link download, dinyatakan jelas belum diposting dan belum dikunci, lalu kamu yang menilai. Kalau ditolak, Muse mengakui cacatnya apa adanya, merevisi contoh yang sama, dan membawanya kembali untuk dinilai ulang. Kalau satu contoh di-approve, contoh itu jadi patokan: gaya/varian lain dinaikkan ke standar contoh tersebut sebelum dikirim, bukan dinilai di standar masing-masing yang lebih rendah. Diam bukan approval — gaya hanya dikunci/dibatch/diposting setelah kamu bilang OK. Empat style pack di 3.14 lahir persis lewat jalur ini: versi flat pertamanya ditolak, direvisi naik ke 3D real, baru dikunci setelah bukti 5 detiknya di-approve.
+
+### 3.17 `/bedah` — bedah objek landscape, satu hero utuh di-orbit + cutaway
+
+**Sintaks:** `/bedah <subjek>`, misalnya `/bedah kapal tunda`, `/bedah pesawat turboprop`, `/bedah lokomotif diesel`, `/bedah turbin angin`.
+
+**Cara kerjanya:** satu-satunya format **landscape 16:9 (1280x720, 30fps, ±60–90 detik)** di suite ini. Satu hero object/mesin/kendaraan 3D utuh hasil render kode berdiri di lingkungan minimalnya (laut, landasan, rel) lalu kamera mengorbit dan membedahnya per bab: hook skala dengan pembanding di latar → dimensi dengan garis ukur beranimasi → bagian luar terlabel → mekanisme yang benar-benar bergerak di layar (tali menegang, radar dan baling-baling berputar) → bagian tersembunyi/bawah permukaan bila relevan → cutaway interior gaya dollhouse (mesin, tangki, kabin semua terlabel) → recap profil samping dengan semua label muncul bersamaan. Sistem teksnya konsisten: kotak judul bab kiri-atas, label pill putih + garis penunjuk + titik aksen menempel tepat di komponennya dan muncul pada kata pemicu narasi, subtitle Indonesia terbakar sinkron per klausa. Bedanya dari tetangga: `/bongkar` itu exploded view vertikal (komponen meledak lepas lalu rakit kembali), `/diorama` itu satu dunia mini utuh, sedangkan `/bedah` objeknya tetap utuh — pembedahannya lewat orbit, label, dan cutaway. Objek wajib mirip benda aslinya dengan mesh padat kaya bertekstur (flat/placeholder gagal QC), overlay `/render` (3.15) wajib, storyboard still per bab lolos anti-cacat gate sebelum render penuh, mastering -14 LUFS terukur dari file final, dan berhenti di approval kreator sebelum posting. Format ini dikunci 2026-12-26 setelah video full "Mengenal Kapal Tunda" (69,6 detik) di-approve kreator — kreator waktu itu memilih langsung full ±70 detik, bukan proof pendek.
+
+**Contoh percakapan:**
+
+```
+Kamu:  /bedah lokomotif diesel
+Muse: (konfirmasi singkat: subjek, durasi target, bahasa, channel tujuan)
+Kamu:  gas
+Muse: (tabel scene per bab + kolom RENDER → storyboard stills + anti-cacat gate → render penuh → QC frame final + tabel bukti + uji bisu → paket posting + link download untuk persetujuan)
+```
+
+### 3.18 `/framework` — picker framework narasi (overlay intake untuk skill bernarasi)
+
+**Sintaks:** `/framework` untuk memanggilnya langsung (misalnya "/framework, video ini enaknya pakai framework apa?"), atau otomatis sebagai overlay di intake setiap skill bernarasi sebelum naskah ditulis.
+
+**Cara kerjanya:** companion overlay seperti `/hidup` (3.5) dan `/render` (3.15) — menambah, tidak menggantikan, gate/intake/cast lock skill host. Di intake, tujuan video dipetakan ke satu dari 8 framework naskah dalam 10 detik: fakta/penasaran → **HIC** (Hook → Insight → Conclusion), koreksi kesalahan → **MAP** (Mistake → Alternative → Process), cerita pendek/misteri hangat → **SIP** (Situation → Insight → Payoff), bedah kasus/review → **HEAR** (Hook → Example → Analysis → Recommendation), ngajarin konsep/tutorial → **IDEA** (Identify → Define → Explain → Apply), argumen/opini → **PREP** (Point → Reason → Example → Point), pengalaman personal → **TELL** (Trigger → Experience → Lesson → Learning), jualan/CTA → **PASA** (Problem → Amplify → Solution → Action). Peringkat kreator: SIP + MAP + HIC tiga utama, HEAR/IDEA pendukung explainer, PASA hanya saat jualan, PREP/TELL situasional. Satu framework primer per video (sekunder hanya ekor CTA PASA atau hook); kreator menyebut framework → itu yang dipakai; tujuan ambigu → default host, produksi tidak diblokir pertanyaan. Pilihan wajib dideklarasikan di output intake/storyboard dengan format `FRAMEWORK: <nama> | Tujuan: <...> | Beat: <beat1 → beat2 → ...> | Alasan: <satu kalimat> | Durasi target: <...>`, tabel scene host menandai beat framework per adegan, tiap beat punya bukti visual (narasi=visual), hook terbaca di frame pertama/0–3 detik (mute test), payoff menjawab hook, thumbnail tanpa spoiler payoff, satu kesimpulan/CTA. Default per host tertulis di seksi FRAMEWORK PICKER tiap skill bernarasi (misalnya /motion MAP/HIC, /bedah HEAR, /roblox SIP, style pack 3.14 per pack); `/gantipresenter` hanya memakai picker bila naskah dub ditulis ulang, dan bukti gaya (3.16) memeriksanya sebagai QC. ASMR, /tinybuild, /mini-cooking, dan /tilt-shift tidak memakai picker ini — trigger suara/proses/visual yang memimpin. Cheat sheet lengkap (picker, kartu tiap framework, contoh naskah, checklist QC, lembar isian kosong) ada di [`skills/framework_picker/examples/cheat-sheet-framework-produksi-video.pdf`](../skills/framework_picker/examples/cheat-sheet-framework-produksi-video.pdf). Dikunci kreator 2026-12-27.
+
+**Contoh percakapan:**
+
+```
+Kamu:  /motion kenapa raket nyamuk bunyi pletak
+Muse: FRAMEWORK: MAP | Tujuan: koreksi kesalahan + proses | Beat: Mistake → Alternative → Process | Alasan: penonton kira setrumnya listrik rumah langsung | Durasi target: ±60 detik
+       (checklist berkode → tabel scene berpenanda beat → storyboard → render → QC payoff-menjawab-hook → paket posting)
+```
+
+### 3.19 Contoh hasil nyata — satu contoh terbaik per skill
 
 Skill-skill ini bukan teori: masing-masing sudah dipakai memproduksi video beneran dari awal sampai jadi. Ini satu contoh terbaik untuk tiap skill — perhatikan teknik yang ditunjukkannya:
 
 - **`/roblox` — ["Ada yang Ikut Jaga di Pos Ronda", Part 1](../examples/roblox-ikut-jaga-part1.mp4)** (55,0 detik, 720x1280, 30fps). Pembuka seri horor desa 3 bagian. Perhatikan: narasi POV orang pertama yang menyambung ke dialog bersuara, suara tokoh yang terkunci, caption stiker kinetik per kata, dan musik tema yang wajib ada — semua ciri khas pipeline /roblox murni.
+- **`/roblox` — [Tes Roblox Padat di pos ronda](../examples/roblox-padat-pos-ronda.mp4)** (5,25 detik, 720x1280, 30fps). Perhatikan standar set ROBLOX PADAT-nya: dunia plastik blocky ber-studs, jalan kampung malam yang padat tiga lapis (pos ronda, warung, tiang kabel, jemuran, rumah kosong), lighting sinematik, dan latar yang hidup — padat, bukan bertekstur realistis.
 - **`/hidup` — ["Penjaga Terakhir", Part 3 seri yang sama](../examples/hidup-ikut-jaga-part3.mp4)** (56,5 detik, 720x1280). Ini penerapan penuh pertama overlay /hidup di atas /roblox. Perhatikan: tokoh bernapas dan berkedip, ada jeda reaksi sebelum merespons, ambien malam yang hidup, dan properti yang ingat keadaannya antaradegan — bandingkan rasanya dengan Part 1 yang belum memakai /hidup.
 - **`/stickman` — [Tes Pos Ronda stickman v2](../examples/stickman-pos-ronda-v2.mp4)** (29,12 detik, 720x1280). Cerita jaga malam bergaya garis minimal yang digambar murni dengan kode. Perhatikan sistem kamera 2D-nya: pergantian framing wide / medium / close-up / macro yang membuat gambar sederhana tetap terasa sinematik.
-- **`/motion` — ["Cara Membuat Motion Grafis"](../examples/motion-cara-membuat-motion-grafis.mp4)** (99,47 detik, 1080x1920). Penjelasan motion graphics resolusi penuh yang melewati kelima gerbang persetujuan. Perhatikan: presenter maskot yang terkunci dan tidak berubah rupa, tipografi kinetik, dan subtitle stiker kata per kata.
-- **`/onthel` — [Tes gowes keliling kampung](../examples/onthel-keliling-kampung.mp4)** (10,0 detik, 720x1280). Gowes santai dari kampung menuju sawah berpetak. Perhatikan detail sepedanya: roda berjari-jari yang berputar dengan pedal dan kaki yang sinkron, plus kamera ikuti bergaya game.
+- **`/motion` — ["Cara Membuat Motion Grafis"](../examples/motion-cara-membuat-motion-grafis.mp4)** (99,47 detik, 1080x1920). Penjelasan motion graphics resolusi penuh yang melewati kelima gerbang persetujuan. Perhatikan: presenter maskot yang terkunci dan tidak berubah rupa, tipografi kinetik, dan subtitle stiker kata per kata. (Contoh ini diproduksi sebelum standar MOTION LOOP + HERO LOWPOLY; produksi /motion baru mengikuti standar loop mulus + hero 3D isometric padat kaya tanpa card dan tidak boleh terpotong, spesifikasi hero final 2026-12-18.)
+- **`/onthel` — [Tes gowes set kaya penuh](../examples/onthel-keliling-kampung.mp4)** (5,2 detik, 720x1280). Gowes sore melewati warung ber-spanduk terbaca menuju sawah berpetak. Perhatikan standar SET KAYA PENUH-nya: set bertekstur dan berlapis, dunia yang hidup (ayam, warga, jemuran, asap warung), detail sepeda berjari-jari dengan pedal-kaki sinkron, plus kamera ikuti bergaya game.
 - **`/gantipresenter` — [Edit PhoneBot](../examples/gantipresenter-phonebot.mp4)** (58,4 detik). Video presenter yang sudah ada diedit ulang: presenter aslinya diganti maskot animasi 3D yang berperan sebagai streamer, audio diganti dubbing Bahasa Indonesia, subtitle dibakar ke video. Hasilnya diverifikasi frame demi frame — tidak ada satu pun sisa presenter asli yang bocor.
-- **`/color-pencil` — belum ada contoh produksi.** Ini skill terbaru di repo ini; produksi pertamanya masih ditunggu. Baris ini akan diisi begitu contoh pertamanya jadi — kami tidak mengarang contoh yang belum ada.
+- **`/color-pencil`** — [Layangan Pertama di Kampung Senja](../examples/color-pencil-layangan-pertama-kampung-senja.mp4): pensil warna di kertas digambar 100% pakai kode, line boil + hatching + paper grain.
+- **`/storybook`** — [Benih Kecil Jadi Pohon Raksasa](../examples/storybook-benih-kecil-jadi-pohon-raksasa.mp4): flat 2D pastel, benih tumbuh lewat cross-section akar dan time-lapse jadi pohon raksasa, subtitle karaoke.
+- **`/asmr`** — [Mendaki Gunung Singgalang hujan deras](../examples/asmr-mendaki-singgalang-hujan-deras.mp4): POV mendaki jalur hutan berlumpur pas hujan deras, tanpa teks/orang, audio hujan natural.
+- **`/mini-cooking`** — [Nasi goreng miniature cooking](../examples/miniature-cooking-nasi-goreng.mp4): bahan asli di sebelah kompor mainan, potongan kecil ditumis di wajan mini, telur disendok dari mangkuk normal, dihidangkan paling terakhir dengan kerupuk utuh sebagai pembanding skala.
+- **`/tilt-shift`** — [Kampung jadi maket](../examples/tilt-shift-kampung-maket.mp4): kampung dari atas berubah jadi maket mainan yang bergerak: bus, mobil, motor, dan orang benar-benar melintas di pita tajam jalan, blur bergradasi di atas-bawahnya.
+- **`/tinybuild`** — [Tiny Kampung House by the Lake](../examples/tiny-builds-lake-house.mp4) (72,0 detik, 720x1280, 24fps): rumah kampung mini dibangun dari lahan kosong sampai payoff — fondasi, rangka, dinding anyaman, atap rumbia, lentera yang baru menyala setelah saklar ditekan, figur nelayan diletakkan tangan raksasa di dermaga.
+- **`/diorama`** — [Prototipe Bendungan Cirata v3](../examples/diorama-bendungan-cirata.mp4) (5,0 detik, 720x1280, 24fps): dunia bendungan low-poly utuh hasil render kode lokal nol kuota — waduk berkilau lembut, dinding bendungan berterasering, menara intake, spillway, powerhouse berjendela menyala, menara transmisi berkabel, keramba dan kendaraan bergerak, kamera aerial mengorbit dan zoom, judul word-pop + subtitle stiker gaya /motion, pojok kanan bawah bersih.
+
+- **`/kolase`** — [Bukti Kolase Fakta](../examples/kolase-bukti-5detik.mp4) (5,0 detik, 720x1280, 30fps): meja arsip kertas bertekstur robek berlapis, peta pop-up, benang merah 3D menggambar rute, stabilo, stempel ARSIP FAKTA — bukti yang di-approve kreator 2026-12-25.
+- **`/bongkar`** — [Bukti Bongkar Tuntas](../examples/bongkar-bukti-5detik.mp4) (5,0 detik, 720x1280, 30fps): HP 3D nyata meledak jadi layar, board ber-chip, baterai, dan modul kamera dengan label bernomor utuh terbaca (termasuk "5.000 mAh"), lalu merakit kembali.
+- **`/gamejadul`** — [Bukti Misi Kampung](../examples/gamejadul-bukti-5detik.mp4) (5,0 detik, 720x1280, 30fps): tokoh mengantar galon menyusuri jalan kampung low-poly jadul yang padat, HUD panel objektif + bintang wanted + radar — bukti pertama yang di-approve dan jadi patokan standar tiga pack lainnya.
+- **`/simrumah`** — [Bukti Sim Rumah Tangga](../examples/simrumah-bukti-5detik.mp4) (5,0 detik, 720x1280, 30fps): rumah cutaway memenuhi lebar frame, tokoh masak di kompor nyata, kristal penanda, bar kebutuhan, dan kursor memilih aksi.
+- **`/bedah`** — ["Mengenal Kapal Tunda"](../examples/bedah-kapal-tunda.mp4) (69,6 detik, 1280x720, 30fps): format landscape pertama di suite ini — satu kapal tunda 3D utuh hasil render kode di laut terbuka, di-orbit dan dibedah delapan bab: hook skala melawan kapal kontainer raksasa, garis ukur ±30 m × ±10 m, fender haluan + fender ban, winch dengan tali yang terlihat menegang, anjungan jendela 360° + radar berputar, baling-baling kembar dalam nozzle di bawah air, cutaway isi lambung (dua mesin diesel, generator, tangki bahan bakar, kabin awak), recap profil semua label; label pill bergaris penunjuk, subtitle terbakar, -13,3 LUFS. Kreator memilih langsung full dan meng-approve-nya 2026-12-26, mengunci `/bedah`.
 
 > **Catatan jujur:** satu video contoh untuk tiap skill **tersimpan di repo ini** di folder [`examples/`](../examples/) — klik judul produksinya untuk menonton. File hasil produksi lengkap dan file kerja tidak disimpan di sini; file media di tempat lain memang dikecualikan dari repo (lihat `.gitignore`). Skill adalah resepnya; produksi-produksi di atas adalah hasil yang keluar dari resep itu.
 
@@ -251,13 +430,17 @@ Skill menyebut folder dengan nama umum seperti `projects/…`, `assets/…`, dan
 
 ### 4.3 Suara (TTS dan rekaman)
 
-- **Bawaan (gratis):** Microsoft Edge TTS dengan profil suara per tokoh (suara laki-laki/perempuan Bahasa Indonesia + pengaturan kecepatan/nada per karakter). Ini yang dipakai skill secara default dan tidak berbayar.
+- **Bawaan (gratis):** voice library Muse dengan satu suara Bahasa Indonesia berbeda per tokoh (nama + ID katalog + speed terkunci di skill; untuk `/roblox` delapan tokoh = delapan voice, Edge TTS sudah digantikan sejak 2026-12-22). Ini yang dipakai skill secara default dan tidak berbayar.
 - **Suaramu sendiri:** untuk `/motion`, sumber suara yang diutamakan adalah **rekaman suaramu** membaca naskah per scene yang sudah disetujui. Kalau rekaman belum ada, Muse memakai TTS dan **wajib menyatakannya terus terang** — Muse tidak akan pernah mengklaim suara TTS sebagai suaramu.
 - Profil suara per tokoh disimpan sebagai tabel di dalam skill; sesuaikan nama tokoh dan profilnya dengan pemeranmu.
 
 ### 4.4 Musik dan efek suara
 
-Aturan keras di semua skill: **hanya musik/SFX berlisensi CC0 atau yang disintesis sendiri** — tidak pernah musik komersial tanpa lisensi dan tidak pernah suara comotan dari game/karya orang. Skill menyebut sumber CC0 sebagai contoh; kamu bebas menunjuk folder/library CC0 milikmu sendiri. Yang tidak boleh berubah: musik latar sesuai tema itu **wajib ada** di setiap video (dengarkan aturannya di checklist).
+Aturan keras di semua skill: **hanya musik/SFX berlisensi CC0 atau yang disintesis sendiri** — tidak pernah musik komersial tanpa lisensi dan tidak pernah suara comotan dari game/karya orang. Skill menyebut sumber CC0 sebagai contoh; kamu bebas menunjuk folder/library CC0 milikmu sendiri. Yang tidak boleh berubah: musik latar sesuai tema itu **wajib ada** di setiap video narasi (dengarkan aturannya di checklist) — dengan dua pengecualian yang tertulis di skill-nya masing-masing: `/storybook` melewatkan musik latar sampai kreator membukanya lagi, `/asmr` hanya memakai suara alam natural tanpa musik sama sekali, dan `/mini-cooking` bawaan-nya ASMR desis masak natural tanpa musik.
+
+### 4.4.1 Anti Slop & Kebijakan Platform
+
+Aturan bersama semua skill, dicek di QC internal sebelum video dikirim/diposting — termasuk slate/seri full-auto. **Anti slop:** setiap video wajib punya ide dan sudut cerita sendiri (dilarang template sama ganti judul), fakta dicek sebelum naskah dikunci dan twist jujurnya wajib masuk, kualitas visual+suara wajib lolos QC gate. **Kebijakan platform** (YouTube reused/inauthentic content dan sejenisnya): dilarang reupload/kompilasi karya orang, dilarang aset berhak cipta (musik tak berlisensi, tekstur/aset game, logo brand palsu — hanya CC0/berlisensi/sintesis), video dalam satu slate/seri wajib bervariasi nyata agar tidak terbaca produksi massal templated, label AI-info/AI-generated dinyalakan bila platform mewajibkan disclosure, dan judul/thumbnail/frame pertama tidak boleh clickbait kosong. Bila ragu ada pelanggaran: perbaiki dulu atau laporkan — jangan kirim yang melanggar. Bunyi lengkapnya ada di bagian "Anti Slop & Kebijakan Platform" di tiap SKILL.md.
 
 ### 4.5 Pemeran dan maskot itu milik kreator aslinya — buat punyamu sendiri
 
@@ -273,12 +456,15 @@ Langkah ini penting: sistem kualitas di bagian 5 bergantung pada identitas tokoh
 
 ## 5. Sistem kualitas bersama — kenapa Muse banyak bertanya dan memeriksa
 
-Keempat hal ini akan kamu temui di semua skill. Ini bukan birokrasi; masing-masing lahir dari kegagalan produksi yang nyata.
+Hal-hal ini akan kamu temui di semua skill. Ini bukan birokrasi; masing-masing lahir dari kegagalan produksi yang nyata.
 
 - **Asset Gate (gerbang aset).** Sebelum tabel scene dikunci dan sebelum render apa pun, Muse menyusun `ASSET-CHECKLIST.md` khusus video itu: daftar aset satu per satu (tokoh, properti, latar) dengan status ADA/BELUM. Yang BELUM harus dibangun dan dibuktikan lewat gambar uji **sebelum** render. Tujuannya: tidak ada lagi kejadian "sudah render, ternyata aset X tidak ada".
 - **Isaac Check.** Tiga disiplin anti "kelihatan AI": (1) identitas tokoh hanya satu dan terkunci — tidak ada lembar tebakan banyak pose; (2) kalau gambar referensi bertentangan dengan teks adegan, **gambar yang menang** — referensinya yang diperbaiki, bukan teksnya diakali; (3) setiap beat wajib menyebut kameranya sebagai **sudut · lensa · cahaya** — kata "cinematic" bukan spesifikasi kamera.
-- **Send Check.** Tiga cek dari sisi bahan, cahaya, kamera: (1) **bahan** — tidak ada warna flat; setiap material diberi variasi noise/kotoran/kekasaran, karena permukaan asli tidak ada yang mulus sempurna; (2) **cahaya** — cahaya harus memantul: satu sumber kunci + cahaya langit + pantulan berwarna dari permukaan sekitar (prinsipnya, diterapkan sesuai kemampuan pipeline masing-masing); (3) **kamera** — ketinggian setara mata (±1,6 m) sebagai bawaan untuk adegan POV/pembuka, memandang *ke dalam* ruang, bukan kamera melayang yang datar.
+- **Send Check.** Tiga cek dari sisi bahan, cahaya, kamera: (1) **bahan** — tidak ada warna flat; setiap material diberi variasi noise/kotoran/kekasaran, karena permukaan asli tidak ada yang mulus sempurna (satu pengecualian terkunci: `/roblox` mengganti poin bahan ini dengan ROBLOX PADAT — plastik flat ber-studs + set padat tiga lapis, karena tekstur realistis membuatnya berhenti terlihat seperti Roblox); (2) **cahaya** — cahaya harus memantul: satu sumber kunci + cahaya langit + pantulan berwarna dari permukaan sekitar (prinsipnya, diterapkan sesuai kemampuan pipeline masing-masing); (3) **kamera** — ketinggian setara mata (±1,6 m) sebagai bawaan untuk adegan POV/pembuka, memandang *ke dalam* ruang, bukan kamera melayang yang datar.
 - **Overlay HIDUP.** Kehidupan ada di *antara* aksi besar: napas dan kedipan tokoh, jeda reaksi sebelum merespons, gerakan ambien dunia, kamera yang bernapas, tiga lapis suara hidup, dan properti yang ingat keadaannya. Di QC ada cek khusus: ditonton tanpa suara, tidak boleh ada 3 detik yang terasa mati (kecuali beat hening yang memang disengaja).
+- **Overlay RENDER (`/render`).** Untuk video render-by-code: satu sumber bayangan bernama, contact shadow, kamera dan juice yang direncanakan per beat di baris `RENDER:` tabel scene, anti-cacat gate di storyboard stills, dan mastering audio -14 LUFS terukur dari file final. Lihat 3.15.
+- **Bukti gaya (style proof).** Gaya/standar baru tidak langsung dikunci: satu contoh pendek dibuktikan dulu di standar penuh, kreator menilai, baru dikunci/dibatch/diposting. Placeholder flat adalah bukti gagal. Lihat 3.16.
+- **Delivery Narasi = Adegan (skill bernarasi).** Satu klausa narasi = satu kejadian harfiah terlihat di gambar, mulai pada kata pemicunya; rantai maksudnya normal → anomali → reaksi tokoh menerjemahkan arti → bukti fisik → makna terungkap → akibat, supaya penonton awam paham adegan dari gambarnya, bukan cuma dari suara. Arah gerak dinilai dari layar penonton (membesar = maju, mengecil = mundur): mundur yang penting secara cerita memakai shot samping 3/4 agar tidak terbaca maju ke kamera, dan QC antar-frame memeriksa arah + perubahan skala di layar, bukan cuma kaki melangkah. Storyboard Gate 3 menunjukkan kejadian tiap klausa; QC Gate 5 membuktikannya dengan tabel timestamp | klausa | kejadian terlihat | sesuai/tidak dari MP4 final plus uji pemahaman bisu (contact sheet tanpa narasi harus bisa diceritakan ulang maksudnya). Klausa gagal = render ulang beat itu, bukan kompromi yang ditulis lolos. Dosisnya per host: elemen/angka/hero di `/motion`, fakta pill + zoom frontal di `/diorama`, komponen/label ter-highlight di style pack, standar penuh tokoh+adegan di `/roblox`, `/stickman`, `/onthel`; `/hidup` membawanya sebagai rujukan overlay. **Coverage & Long Utuh (2026-12-30, `/roblox`)** menegakkannya di produksi: video panjang satu cerita utuh, bukan sambungan part Short (tanpa sisa CTA/rekap part); tiap klausa punya shot bernama sebelum render; coverage minimum master wide + insert frontal 3–4 prop cerita + reaction shot; keadaan cahaya mengikuti narasi (sore/malam/padam/pagi berbeda nyata); staging dan eyeline menghadap subjek, tanpa kepala melayang di belakang lapak; caption per format; SFX kejadian kunci terdengar; QC nonton MP4 penuh lawan checklist klausa dengan kuasa menolak. Short menambah peta tokoh-lokasi (tokoh tidak teleport — perpindahan lokasi ditunjukkan: establishing → perjalanan → tiba), identitas tokoh pendukung terbedakan dicek di frame hook, caption safe area Shorts, disiplin hook, frame akhir berima untuk loop, dan komposisi vertikal tanpa tokoh bicara terpotong atau lantai kosong besar.
 
 Konsekuensi praktis buatmu: Muse akan sering berhenti untuk checklist, tabel scene, dan laporan QC yang jujur — termasuk melaporkan kekurangan hasil apa adanya. Itu memang desainnya.
 

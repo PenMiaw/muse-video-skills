@@ -1,10 +1,24 @@
 # Onthel-Life-Style 3D Video (/onthel)
 
+## GATE SYSTEM — semua skill pakai Gate (the creator's order, 2026-12-09: "semua skill harus ada Gate nya")
+
+SUPERSEDES any earlier "no gates / lighter flow / no five SOP gates" statement in this skill. This pipeline now runs the five named gates below, adapted to its own workflow (not copied blindly from /motion). Rules for every gate:
+- Run the gates IN ORDER and never skip, auto-approve, or bypass one. Present the gate package, then WAIT for the user.
+- The user answers with one of three statuses only: APPROVE, REVISE, or REGENERATE.
+- Work belonging to a later gate never starts before the current gate is APPROVED. A REVISE/REGENERATE re-presents that same gate, not the next one.
+- The existing ASSET GATE, Isaac Check, SEND CHECK and HIDUP overlay live INSIDE these gates (noted per gate below); they are never a reason to skip a gate.
+
+- **Gate 1 — Checklist Gate:** the coded intake checklist, presented alone.
+- **Gate 2 — Asset & Character Gate:** the per-video ASSET-CHECKLIST.md is complete; rider/bike builders (spoked wheels, pedal-leg sync), town kits and props are built and verified on read-back stills; rider identities locked.
+- **Gate 3 — Scene Table & Storyboard Gate:** the scene table for videos >30 s, with per-beat camera (angle · lens · light, Isaac Check) and a HIDUP line per beat — presented WITH storyboard images: one verified still per scene, assembled as a storyboard sheet next to the table. No render before approval.
+- **Gate 4 — Production Gate:** VO measured, per-scene stills checked, music/SFX chosen (CC0 only) — full production spec presented before the full render.
+- **Gate 5 — Final QC Gate:** QC proven on frames from the FINAL MP4, posting package delivered, then the n8n Kirim/Jangan kirim ask.
+
 ## Command and scope
 
 - Start this workflow when the user sends `/onthel` followed by a video title/topic, or says "bikin video onthel" plus a title.
 - This is an ADAPTATION of the `/roblox` Three.js pipeline (same render pattern, camera library, caption/music/QC rules), but with a completely different art direction: **Onthel Life: Street Bike-inspired**, NOT Roblox.
-- Flow is light like `/roblox`: one coded intake checklist, one scene table for videos >30s, build, QC, deliver. NO five `/motion` SOP gates.
+- Flow mirrors `/roblox` (coded intake checklist, scene table for videos >30s, build, QC, deliver) and now runs its own five-gate system (see GATE SYSTEM below, added 2026-12-09 at the creator's order) — not a copy of /motion's SOP gates.
 - Legal/originality: inspired by the game's world and mood only. Never rip the game's assets, models, logo, music or UI. Every model (bike, character, village, rice fields, beach) is original code built in Three.js.
 
 ## Art direction — Onthel, not Roblox (locked by the creator 2026-12-07)
@@ -16,9 +30,46 @@
 - **Lighting/mood:** warm bright daylight for village/field rides, golden late-afternoon for beach, dynamic weather possible (clouds, rain) when the story calls for it. Relaxed "gowes santai keliling kampung" feeling by default.
 - **Camera:** game-like third-person follow behind/side of the rider is the signature shot, plus FPV handlebar view, close-ups on pedalling feet/wheels, and cinematic garage angles. Reuse `projects/camera-library/camera-moves.js` (follow, groundSkim, dollyIn, closeUp, crane, risingSpiral, fpv).
 
+## SET KAYA PENUH — locked rich-environment standard (creator, 2026-12-15)
+
+Proven by a 5-second rich-set test (village warung → rice-field arc shot, the showcase example in this repo), approved by the creator as the set standard. Any earlier sparse test (flat asphalt, cone rice, crude palm, box houses, plain sky) is SUPERSEDED as a visual reference — never match it again.
+
+- **Rule:** rider + bike may stay low-poly stylized (that is the format identity); the ENVIRONMENT must never be plain low-poly. Every set is rich, textured, and layered in depth (foreground / mid / background in every establishing and follow shot).
+- **Mandatory set density per route segment:** textured road (cracks, patches, worn markings, dirt/grass edges); varied village houses (plaster/wood/brick textures, textured tile roofs, detailed doors/windows, porches, planters, moving laundry); a lived-in anchor prop with readable signage where the story passes one (warung with display jars, benches, customers, cooking smoke); utility poles with sagging cables; detailed coconut palms (curved textured trunks, many curved fronds, fruit) and banana/shade trees; rice fields as bunded plots with real rice clumps (alpha foliage, NEVER cones), reflective water, field hut, scarecrow; gradient sky with layered clouds, low sun glow, distant hills/mountains, atmospheric fog.
+- **Materials/lighting:** procedural canvas textures + bump/roughness variation on every surface (asphalt, tile, wood, plaster, brick, woven basket, foliage); soft shadows; ACES tone mapping; SEND CHECK bounce fills (warm from ground/asphalt, green from sawah). Flat color surfaces, cone vegetation, box houses, and plain-color sky are QC FAILS at still stage.
+- **Living world (/hidup) is part of the set, not decoration:** chickens pecking/scattering, cat, idle villagers/warung keeper/customers, waving child, birds, falling leaves, laundry flutter, warung smoke, sawah water shimmer — at least 2 ambient motions per route segment, checked on stills/video QC.
+- **Render cost warning (measured):** rich sets rendered ±3.7 s/frame in the test (156 frames ≈ 570 s); a 60 s video at this density ≈ 1.8 h render alone. Before any long production, optimize (smaller shadow map, aggressive instancing for foliage/houses/poles, reuse proven builders) and give a conservative render estimate at Gate 4.
+
+
+## SCULTA OBJECT FACTORY — how the bicycle + town kit are built (the creator, 2026-12-19, after the bicycle + town-set test passed)
+
+The onthel bicycle and the small-town kit are built with **Sculta**: Sculta-Pipe script → evaluate → watertight GLB, loaded into Three.js. Rider, pedal-leg sync rig, camera, and lighting stay in Three.js. The SET KAYA PENUH standard stays exactly as locked — Sculta only replaces how the geometry is built.
+
+- **Sculta's role:** Sculta (open-source, CLI/npm `sculta-3d`, declarative Sculta-Pipe language) is the **object factory** — it replaces Blender's role of *building* 3D objects: write a `.sculta` script, evaluate, export a **GLB**. It is NOT a rigging/animation/scene-render tool; camera, lighting, animation and rendering stay in Three.js.
+- **Receipt check is mandatory:** every evaluation returns a watertight receipt per part (WT=ok + volume + bbox) — non-watertight parts are fixed before the GLB is used, never passed along silently. `--critique` is a helper lint (floating shells, unintended intersections), judged case by case.
+- **Named parts:** objects are built as named parts (not one merged mesh) so moving pieces can be animated in Three.js; pivots for rotating/swinging parts are wrapped manually from their bbox in Three.js.
+- **Licence:** Sculta is GPL — used as a separate tool (CLI/npm), never embedded into a closed product.
+- **Honest fallback:** if Sculta fails or does not fit a particular shape, build manually in Three.js as before and report the compromise honestly at the gate/QC — never force a poor Sculta result just to use the new tool.
+- **THREE.JS TEXTURE/GRAIN IS MANDATORY:** Sculta has no UV/textures (flat materials), so Sculta geometry alone does NOT satisfy SET KAYA PENUH. Large surfaces (road, walls, roofs, ground) must receive procedural texture/grain + bump/roughness variation in Three.js as per the standard above; a Sculta set that reads flat-colour is a QC FAIL, same as a flat manual set.
+- **Test evidence (2026-12-19):** a 55-part bicycle (curved frame, cross-laced spoked wheels at 48 spokes per wheel, leather saddle, basket) + an 85-part town set, all watertight, evaluations about 1–3 seconds; `tube()` curves and spokes passed after offsetting to the hub flange. The ASSET-CHECKLIST records the `.sculta` script + GLB file for bicycle/kit (present = GLB exists + still verified).
+
 ## Signature game elements to use as story props
 
 Energy/stamina system (rider tires, cruises to recover), getting off the bike and walking, running/jumping/wheelie, emotes, in-game phone (missions, teleport to drag start, music, redeem codes), Photo Mode moments, and **drag races 100–400 m** at several locations. Use only what the chosen story needs.
+
+## FRAMEWORK PICKER (wajib di intake, terkunci kreator 2026-12-27)
+
+Sebelum naskah ditulis, pilih framework narasi lewat overlay
+`framework_picker` (/framework) — sumber kebenaran picker 8 framework
+(HIC, PREP, HEAR, IDEA, MAP, SIP, TELL, PASA), template per beat, dan
+aturan mainnya ada di sana. Default host ini: SIP primer, TELL alternatif.
+Kreator menyebut framework → pakai itu; tujuan ambigu → default host,
+jangan blokir produksi. Wajib deklarasi di output intake/storyboard:
+`FRAMEWORK: <nama> | Tujuan: <...> | Beat: <beat1 → beat2 → ...> | Alasan: <satu kalimat> | Durasi target: <...>`
+Satu framework primer per video (sekunder hanya ekor CTA PASA atau hook);
+scene table wajib menandai beat framework per adegan, tiap beat punya
+bukti visual (narasi=visual), hook lolos mute test 0–3 detik, payoff
+menjawab hook, thumbnail tanpa spoiler payoff, satu kesimpulan/CTA.
 
 ## Intake checklist (coded, like /roblox and /motion)
 
@@ -61,6 +112,7 @@ Applies in full to this 3D pipeline, checked on pre-render stills and at QC:
 
 - Hook in first 1–3 s, paid off at the end; no "halo guys" intro.
 - Object focus rule: a named/important object (bike part, sign, phone, finish line) gets a dedicated zoom beat ending in close-up, legible, held ~1.5–2 s, marked `ZOOM OBJEK:` in the scene table.
+- FRONTAL EXPLANATION ZOOM RULE (the creator, 2026-12-13: "angle kameranya loh"): when the ZOOM OBJEK target is readable explanation material — a sign/board, route map, price/spec label, phone screen, diagram panel — the zoom must END FRONT-ON: camera square/perpendicular to that surface, eye-level with its centre, text flat and upright, held ~1.5–2 s. The camera travels/rotates from the follow/garage staging angle to frontal during the zoom; rider/bike sit at the frame edge for that beat, then the next beat returns to the ride angle. A 3/4 perspective view of explanation text FAILS the still check even when the words are technically legible.
 - Golden ratio / phi composition for every shot; verify with phi-grid overlay on pre-render stills.
 - Collision rule: riders, bikes and characters never clip through solid objects; paths curve around props with clearance; stills at passing moments prove it.
 - Kinetic per-word sticker captions: bold, thick dark outline, backing shape behind the active word, words pop in with a small spring bounce, highlight moves word by word, max 2 lines, text exactly matches speech.
@@ -78,3 +130,96 @@ Companion skill `hidup_video` (`/hidup`) applies in full to every /onthel produc
 - **Suara hidup:** 3 layers — continuous route bed (wind, village/market murmur, crossfaded per segment), mid-distance life (far motorbike, rooster, distant voices), mandatory foley for contacts: chain/pedals, tyre sound per actual surface, brake squeak, bell, feet on the ground at stops.
 - **Prop/bike punya ingatan:** dust accumulates on the ridden bike, a modif part fitted in the garage stays fitted for the rest of the video, stamina/energy state persists — a resetting bike or prop fails QC.
 - **HIDUP Check in QC:** muted 1× watch — any 3 s stretch with no rider micro-motion AND no world motion fails (a pure ride shot passes on world life alone); plus surface-foley check and bike-state first-vs-last check. Report the result in delivery in one honest line.
+
+## SEND DESTINATION RULE (the creator, 2026-12-13)
+After a finished video is delivered, the final send choice must name the DESTINATION, never a bare "Kirim": present each destination by name (e.g. **Kirim ke <Destination A>**, **Kirim ke <Destination B>**) plus **Jangan kirim** as the options. Each destination has its own webhook; never mix them up. Send only to the destination the creator picks, and report the HTTP status and post ID back.
+
+## Anti Slop & Kebijakan Platform
+
+Aturan bersama semua skill video dalam suite ini. Berlaku di setiap produksi, termasuk slate/seri full-auto, dan dicek di QC internal sebelum video dikirim/diposting. Bila ragu ada pelanggaran: perbaiki dulu atau laporkan — jangan kirim yang melanggar.
+
+**Anti slop:**
+- Setiap video wajib punya ide dan sudut cerita sendiri. Dilarang memakai template yang sama lalu hanya mengganti judul/teks — variasi harus nyata, bukan kosmetik.
+- Fakta dicek sebelum naskah dikunci. Klaim tidak boleh dikarang atau dilebih-lebihkan; bila ada sisi sebaliknya yang material, twist jujurnya wajib masuk naskah.
+- Kualitas visual dan suara wajib lolos QC gate yang berlaku di skill ini. "Yang penting upload" bukan standar — video asal jadi tidak dikirim.
+
+**Kebijakan platform (YouTube reused/inauthentic content dan aturan sejenis di platform lain):**
+- Dilarang reupload atau kompilasi karya orang lain. Referensi hanya untuk mempelajari prinsip, tidak pernah menyalin karakter, pose, set, naskah, atau kata-kata.
+- Dilarang aset berhak cipta: musik tak berlisensi, tekstur/aset game, logo brand palsu/tiruan. Musik dan SFX hanya CC0, berlisensi jelas, atau sintesis sendiri.
+- Video dalam satu slate/seri wajib bervariasi nyata — cerita, set, hook, dan struktur berbeda — agar tidak terbaca produksi massal templated (inauthentic content).
+- Bila visual/suara hasil AI dan platform mewajibkan disclosure, paket posting wajib menginstruksikan menyalakan label AI-info/AI-generated.
+- Judul, thumbnail, dan frame pertama tidak boleh clickbait kosong: yang dijanjikan harus benar-benar ada dan dibayar di dalam video.
+
+## DELIVERY NARASI = ADEGAN (terkunci kreator 2026-12-25)
+
+Standar ini dikunci kreator 2026-12-25 setelah sebuah video bukti lolos penilaian kreator:
+penonton awam harus paham maksud adegan dari gambarnya, bukan cuma
+mendengar narasinya. Ia mengikat aturan lama yang sudah ada di skill
+ini — aturan warisan /roblox (gerakan tokoh sesuai narasi), KAMUS KAMERA EMOSI, dan frontal explanation zoom — bukan menggantikannya dan bukan menumpuk duplikat;
+bila poin di bawah sudah diatur seksi lama, seksi lama itu yang
+dirujuk. Aturan terkunci host menang bila bentrok.
+
+1. **Satu klausa narasi = satu kejadian harfiah terlihat.** Kejadian
+   mulai pada kata pemicunya; setiap kata kerja narasi wajib
+   benar-benar terjadi di gambar, bukan reaksi generik atau diagram
+   statis yang berdiri sendiri.
+2. **Rantai maksud untuk penonton awam:** normal → anomali/perubahan
+   → reaksi tokoh menerjemahkan arti → bukti fisik → makna terungkap
+   → akibat/penutup. Narasi menjawab satu pertanyaan penonton per
+   kalimat: apa yang terjadi, kenapa aneh/penting, buktinya mana,
+   artinya apa. Tanpa simbol/metafora yang butuh tafsir; satu-satunya
+   misteri yang boleh tersisa adalah pilihan/pertanyaan penutup,
+   bukan maksud cerita.
+3. **ARAH BACA LAYAR.** Arah gerak dinilai dari layar penonton:
+   membesar = maju, mengecil = mundur, menyamping = menjauh/mendekat.
+   Gerak menjauhi ancaman/sumber tidak boleh searah kamera sampai
+   terbaca maju (dan sebaliknya) — pelajaran cacat video bukti:
+   klausa "mundur satu langkah" terbaca maju karena tokoh menghadap
+   kamera dan bergerak menjauhi ancaman searah kamera. Untuk
+   mundur/mendekat yang penting secara cerita pakai shot samping 3/4
+   (ancaman di satu sisi frame, tokoh melangkah ke sisi lain) atau
+   staging setara yang arahnya tidak ambigu. QC strip antar-frame
+   wajib memeriksa arah + perubahan skala di layar, bukan cuma kaki
+   melangkah/bob/posisi dunia 3D.
+4. **Suara dan reaksi sesuai peran.** Tokoh bersuara sesuai peran
+   cerita (dialog tokoh tidak diganti narator tunggal); reaksi
+   wajah/badan terbaca besar saat konflik; punggung tokoh hanya
+   singkat dan disengaja (beat hening), bukan babak konflik.
+5. **Prop payoff dan cahaya.** Bukti/temuan/pengungkapan dapat
+   insert frontal utuh tanpa penghalang, terbaca di ukuran HP
+   (aturan frontal zoom yang sudah ada tetap berlaku); cahaya/glow
+   lahir tepat di sumbernya (bohlam/lampu/senter), tidak menempel di
+   badan tokoh; caption maks 2 baris dan kosong saat beat hening.
+6. **Dosis, bukan kewajiban tiap video:** beat hening terencana
+   sebelum pengungkapan (musik duck/out, tokoh membeku, push-in
+   pelan) dan penutup pengulangan motif gambar pembuka boleh dipakai
+   bila cerita membutuhkannya.
+7. **Gate 3 + Gate 5.** Gate 3 storyboard: tiap klausa narasi punya
+   still kejadiannya, bukan cuma suasana. Gate 5 QC: tabel bukti
+   `timestamp | klausa narasi | kejadian terlihat | sesuai/tidak`
+   dari frame MP4 final, plus strip antar-frame untuk gerak penting;
+   plus **UJI PEMAHAMAN BISU** — contact sheet tanpa narasi harus
+   bisa diceritakan ulang maksudnya oleh yang tidak tahu naskah.
+   Klausa yang gagal = render ulang beat itu; tidak boleh ditulis
+   sebagai kompromi lolos.
+8. **Dosis host ini:** standar penuh tokoh+adegan: klausa, reaksi, bukti, dan arah baca layar berlaku utuh, termasuk arah gerak sepeda/rider relatif kamera.
+
+## KAMUS KAMERA EMOSI (locked 2026-12-21 — gerakan kamera mengikuti emosi narasi)
+
+Locked as a dictionary: aturan kamera lama bilang kamera harus bergerak; kamus ini bilang gerakan MANA untuk emosi APA. Ia mempertegas aturan kamera yang sudah ada di skill ini, bukan menggantikannya. Proven readable in a 5-second test (six labelled moves in sequence, antar-frame QC passed).
+
+| Gerakan | Cara | Emosi / fungsi | Jatah |
+|---|---|---|---|
+| **Pull-back** | kamera mundur, karakter makin kecil | sendirian, ditinggal, kalah | bebas, lawan push-in |
+| **Pan / tracking** | pan = kamera berputar di tempat mengikuti arah pandang; tracking = kamera ikut berpindah mengikuti subjek | menoleh menemukan sesuatu; mengikuti perjalanan/aksi | bebas |
+| **Tilt naik** | dari bawah naik pelan ke muka | berkuasa, mengancam — senjata hantu/tokoh dominan | sekali per video, di klimaks |
+| **Crash zoom** | zoom dihentak masuk ke muka, bukan zoom pelan | kaget, penekanan | maks 2x video panjang, di kata pemicu kaget |
+| **Hitchcock zoom** | muka tetap segitu, background meregang (dolly lawan perubahan FOV) | dunia berubah, titik balik sadar | 1x per judul, di titik balik |
+| **Crane naik** | kamera naik, ruangan/set kebuka semua | lega, titik balik, reveal akhir | bebas, terutama penutup |
+
+Aturan pengikat:
+1. **Terikat emosi + kata pemicu.** Scene table wajib kolom **Gerakan Kamera + Emosi + Kata Pemicu** per beat: gerakan apa, emosi narasi apa yang dilayaninya, kata VO apa yang memulainya. Kamera bergerak karena cerita bilang begitu, bukan karena bosan — gerakan tanpa kaitan emosi narasi = QC fail, sama seperti gerakan tokoh generik.
+2. **Jatah bumbu keras dibatasi.** Crash zoom dan Hitchcock zoom adalah bumbu keras: melebihi jatah di tabel = revisi, kebanyakan merusak rasa dan jadi komedi/murahan.
+3. **QC antar-frame final MP4.** Tiap gerakan kamus diverifikasi dari frame berurutan MP4 final (awal vs akhir gerakan terbaca: karakter mengecil, background meregang, set kebuka), bukan dari niat scene table. Gerakan yang tidak terbaca di frame = belum lolos.
+
+**Dosis /onthel: tracking/pan/crane dominan.** Tracking mengikuti gowes, pan mengikuti tatapan pengendara, crane naik membuka kota kecil, pull-back saat ditinggal/kalah, tilt naik untuk tokoh dominan di cerita kampung. Crash zoom/Hitchcock hanya bila beat cerita benar-benar kaget/titik balik dan dalam jatah tabel.

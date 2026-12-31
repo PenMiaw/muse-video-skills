@@ -1,17 +1,45 @@
 # Roblox-Style 3D Video (/roblox)
 
+## GATE SYSTEM — semua skill pakai Gate (the creator's order, 2026-12-09: "semua skill harus ada Gate nya")
+
+SUPERSEDES any earlier "no gates / lighter flow / no five SOP gates" statement in this skill. This pipeline now runs the five named gates below, adapted to its own workflow (not copied blindly from /motion). Rules for every gate:
+- Run the gates IN ORDER and never skip, auto-approve, or bypass one. Present the gate package, then WAIT for the user.
+- The user answers with one of three statuses only: APPROVE, REVISE, or REGENERATE.
+- Work belonging to a later gate never starts before the current gate is APPROVED. A REVISE/REGENERATE re-presents that same gate, not the next one.
+- The existing ASSET GATE, Isaac Check, SEND CHECK and HIDUP overlay live INSIDE these gates (noted per gate below); they are never a reason to skip a gate.
+
+- **Gate 1 — Checklist Gate:** the coded intake checklist (existing two-step intake, step one), presented alone. Script concept/theme/hook/engagement are settled here.
+- **Gate 2 — Asset & Character Gate:** the per-video ASSET-CHECKLIST.md is complete; every BELUM asset (cast builders, expressions, kit, props, ghost) is built and verified on read-back stills; character identities locked to their builders.
+- **Gate 3 — Scene Table & Storyboard Gate:** the scene table (two-step intake, step two) with per-beat camera (angle · lens · light, Isaac Check), expression per character, a HIDUP line per beat, and the **"Gerakan Tokoh + Kata Pemicu"** column per beat (see GERAKAN TOKOH SESUAI NARASI below) — presented WITH storyboard images: one verified still per scene, assembled as a storyboard sheet next to the table, with shot notes naming that movement + trigger word per beat. No render before this is approved.
+- **Gate 4 — Production Gate:** VO files generated and measured, per-scene stills checked, music/SFX chosen (CC0 only) — the full production spec is presented before the full render starts.
+- **Gate 5 — Final QC Gate:** QC proven on frames from the FINAL MP4 (Uji Pro QC Proof Rule), including the **antar-frame movement check** per beat — sequential frames verifying steps match displacement (no sliding), movement starts on its trigger word, reactions flow (GERAKAN TOKOH SESUAI NARASI below; same check in any full-auto internal QC) — posting package delivered, then the send/don't-send ask.
+
 ## Command and scope
 
 - Start this workflow when the user sends `/roblox` followed by a video title/topic, or an equivalent phrase such as "bikin video roblox" plus a title.
-- This is the 3D blocky-video pipeline (Three.js, code-rendered). It is NOT the `/motion` Remotion pipeline and does NOT use the five SOP gates of `motion_graphics_video` — the flow here is lighter: one intake checklist, one scene table for longer videos, build, QC, deliver.
+- This is the 3D blocky-video pipeline (Three.js, code-rendered). It is NOT the `/motion` Remotion pipeline and does not copy its SOP gates — it runs its OWN five-gate system (see GATE SYSTEM below, added 2026-12-09 at the creator's order).
 - The world style is "Roblox-inspired": blocky R6-style avatars, studded baseplate, saturated glossy plastic blocks. Never use official Roblox logos, ripped game assets/textures, or the copyrighted "oof" sound. All props and the avatar are original code-built blocks.
 
 ## Standing assets (reuse, never rebuild from scratch)
 
 - Lead avatar: Maskot Jangkar blocky avatar module at `projects/roblox-avatar-jangkar/avatar.js` — `createJangkarAvatar(THREE)`, parts in `group.userData.parts` (head, armL, armR, legL, legR, torso) with pivots for stiff animation. Identity locked: spiky black box hair, 3D black glasses over brown eyes, orange polo with turquoise trim + chip chest logo, black watch on LEFT wrist, tool belt with screwdriver/wrench/pliers, blue block pants, dark shoes.
 - Camera library: `projects/camera-library/camera-moves.js` — `applyCameraMove(name, camera, p, opts)`, 12 deterministic moves (snapZoom, overheadDive, follow, dollyIn, dollyOut, closeUp, risingSpiral, groundSkim, counterMotion, fpv, pendulumSwing, crane). README in the same folder maps moves to uses.
-- Render pattern: deterministic `render(t)` scene + playwright-core + Chromium Headless Shell + SwiftShader, frames piped to ffmpeg, as proven in `projects/bioflok-roblox/` and `projects/horor-sumur-tua/`. Reference render speed ~0.65–0.8 s/frame at 720x1280 on this VM — keep scenes low-poly and use InstancedMesh for repeated elements (e.g. baseplate studs).
+- Render pattern: deterministic `render(t)` scene + playwright-core + Chromium Headless Shell + SwiftShader, frames piped to ffmpeg, as proven in `projects/bioflok-roblox/` and `projects/horor-sumur-tua/`. Reference render speed ~0.65–0.8 s/frame for sparse sets and **1.21 s/frame measured for the locked ROBLOX PADAT standard** (2026-12-15 test) at 720x1280 — keep scenes low-poly and use InstancedMesh for repeated elements (e.g. baseplate studs).
 - Supporting characters: build variants from the same box system (villager, friend, ghost — the horror test's pale unlit blocky ghost with hollow black eyes worked well for jumpscares).
+
+## FRAMEWORK PICKER (wajib di intake, terkunci kreator 2026-12-27)
+
+Sebelum naskah ditulis, pilih framework narasi lewat overlay
+`framework_picker` (/framework) — sumber kebenaran picker 8 framework
+(HIC, PREP, HEAR, IDEA, MAP, SIP, TELL, PASA), template per beat, dan
+aturan mainnya ada di sana. Default host ini: SIP primer (horor/misteri), HIC untuk fun facts, MAP untuk mitos-vs-sains.
+Kreator menyebut framework → pakai itu; tujuan ambigu → default host,
+jangan blokir produksi. Wajib deklarasi di output intake/storyboard:
+`FRAMEWORK: <nama> | Tujuan: <...> | Beat: <beat1 → beat2 → ...> | Alasan: <satu kalimat> | Durasi target: <...>`
+Satu framework primer per video (sekunder hanya ekor CTA PASA atau hook);
+scene table wajib menandai beat framework per adegan, tiap beat punya
+bukti visual (narasi=visual), hook lolos mute test 0–3 detik, payoff
+menjawab hook, thumbnail tanpa spoiler payoff, satu kesimpulan/CTA.
 
 ## Intake checklist
 
@@ -25,7 +53,8 @@ Present the checklist with LETTERED options per item (like the user's /motion an
 JUDUL: <judul dari command>
 1) KIT LOKASI — 1A Desa  1B Kota  1C Horor  1D Pekarangan/kolam (kit bioflok)  1E Campuran/custom
 2) TEMA — 2A Edukasi Step-by-Step  2B Horor & Misteri  2C Fakta Unik  2D Cerita Rakyat & Legenda
-   2E Komedi  2F Drama & Slice of Life  2G Petualangan  2H Simulasi/Tycoon  2I Rekomendasi Muse
+   2E Komedi  2F Drama & Slice of Life  2G Petualangan  2H Simulasi/Tycoon
+   2I Aturan Dunia / Plot Twist  2J Rekomendasi Muse
 3) FORMAT NASKAH — 3A Narasi voice-over (orang ketiga)  3B Dialog gelembung chat  3C Campuran (narasi + dialog bubble)
    3D POV orang pertama + dialog BERSUARA — DEFAULT BARU untuk semua tema (keputusan the creator 2026-12-07):
    tokoh utama bercerita sebagai "aku", dialog diucapkan pakai suara tokoh, bukan bubble saja
@@ -71,12 +100,29 @@ DEFAULT FORMAT FOR ALL THEMES (the creator, 2026-12-07): checklist **3D — firs
 | Drama & Slice of Life | pertemanan, keluarga, kerja sehari-hari | follow, closeUp, pendulumSwing | Sore hangat | Lembut emosional |
 | Petualangan | perjalanan antar lokasi, misi, harta | follow, groundSkim, crane, dollyIn | Berganti per lokasi | Semangat, tempo naik |
 | Simulasi/Tycoon | mulai dari nol sampai sukses (usaha, ternak, toko) | overheadDive, risingSpiral, crane | Siang, time-lapse terasa | Optimis, progresif |
+| Aturan Dunia / Plot Twist (2I) | satu aturan absurd dinyatakan di hook, eskalasi terukur, makna aturan dibalik di reveal, aturan baru jadi twist penutup | follow, dollyIn, crane, overheadDive (reveal skala) | Siang/sore dunia pertama, kontras jelas di dunia reveal; sore/malam wajib lampu kamera | Penasaran ringan naik ke emosional di reveal, hening singkat sebelum twist penutup |
 
 Multi-location stories are normal: each location is a separate object group in the scene, toggled by segment time; sets are modular kits reused across episodes (build a kit once, keep it in the project library). Location kits are built just-in-time per theme — Kit Desa was planned first (bioflok + most Indonesian horror start there); do not build kits nobody asked for yet.
+
+### Tema 2I — Aturan Dunia / Plot Twist (dikunci kreator 2026-12-29)
+
+Tema di dalam /roblox, BUKAN skill baru dan BUKAN gate baru: ia dipilih di Gate 1 checklist item 2 (kode **2I**, sesudah 2A–2H; 2J Rekomendasi Muse) dan berjalan lewat lima gate yang sama. Diadaptasi dari bedah video referensi aturan tubuh (bertanya → kaki memanjang → kota langit) — yang diambil rumusnya saja, tokoh/aturan/dunia/naskah referensi TIDAK ditiru (anti-slop: aturan dan reveal wajib orisinal tiap judul).
+
+Rumus wajib, urut:
+1. **Aturan absurd dinyatakan di hook (0–3 dtk)** — satu kalimat aturan + bukti visualnya sudah terlihat di frame-1 (FRAME-1 RULE berlaku penuh). Aturan harus bisa digambar harfiah: satu parameter visual berubah tiap aturan dilanggar/dipicu (panjang, jarak, jumlah, warna, bayangan, dsb.).
+2. **Bukti kecil dulu, baru eskalasi terukur** — pelanggaran pertama kecil dan terukur (angka/jarak/jumlah terbaca), lalu naik skala antar-lokasi; tiap pemicu terjadi tepat pada kata pemicunya (delivery-narasi), reaksi badan tokoh wajib, bukan cuma parameter yang berubah.
+3. **Ambang (threshold) eksplisit** — ada angka/batas yang penonton tunggu (pertanyaan ke-10.000, 1 km, 100 hari); mendekati ambang tempo shot memendek.
+4. **Reveal membalik makna aturan** — yang terlihat seperti hukuman/cacat ternyata seleksi, peta, kunci, atau kualifikasi; dunia/tempat kedua tampil kontras visual dari dunia pertama dan bukti fisiknya harfiah di gambar, bukan cuma diceritakan. Twist "ternyata mimpi" tanpa bukti fisik dilarang sebagai reveal utama.
+5. **Payoff emosi satu aksi** — tokoh melakukan satu aksi nyata yang mengubah parameternya terlihat (menyusut, mendekat, berkurang) sebelum penutup.
+6. **Twist penutup: aturan baru** — dunia baru/keadaan baru memberi harga atau aturan lain yang mulai bekerja di detik terakhir (tokoh kedua memicunya), freeze singkat + engagement pertanyaan spesifik.
+
+Default paket: durasi **60–90 detik** (checklist 4C, atau 4A bila naskah padat ±60 dtk), format **3D** POV tokoh utama + dialog bersuara tokoh pendamping, pemeran **8B**, engagement **6A**. Gate 1 wajib menyebut: aturan, parameter visual, angka ambang, reveal, aturan penutup. Gate 2 wajib: set dunia pertama + set dunia reveal + prop bukti parameter. Gate 3 scene table wajib kolom eskalasi (nilai parameter per beat) di samping Gerakan Tokoh + Kata Pemicu. Gate 5 QC menolak: parameter berubah tidak terbaca, reveal tidak terbaca bisu, atau twist penutup tidak terlihat = beat gagal, render ulang.
 
 ## Hook library (first 1–3 seconds, mandatory)
 
 Every video opens with one hook type, planted visually AND in the first narration/dialog line. No "halo guys" intros.
+
+**FRAME-1 RULE (2026-12-13, from the 3,098-Shorts data study):** the very first frame must already show the ghost / oddity / payoff object AND a big readable title text — the format must be understood in one second, before any narration lands. No slow establishing shot, no empty kampung pan, no character walking in first. Shorts distribution tests the video on a small seed group first; a weak first second means swipe-away and the video stalls at the ~1K wall. Gate 3 storyboard still #1 and Gate 5 final-MP4 frame #1 must both prove this: oddity visible + title text readable in frame one.
 
 - **Hook Larangan** — "Jangan pernah ... setelah maghrib." (horor)
 - **Hook Keanehan** — "Bayangin ada danau yang punya 2 rasa..." (fakta unik, pola Labuan Cermin)
@@ -98,21 +144,42 @@ Plant the engagement once early (first third) and repeat it big at the closing. 
 - **Save & Share** — for useful edukasi/fakta unik ("Simpan biar nggak lupa pas bikin kolam").
 - **Follow** — series promise ("Follow buat episode desa berikutnya").
 
-## Voice standard (locked by the creator 2026-12-06: "tetapkan dulu, tokoh utama pakai yang sudah ada")
+## Voice standard (locked 2026-12-22: VOICE LIBRARY CAST)
 
-- The TTS tool's `default` voice IS Muse's speaking voice as selected by the user in Settings → Voice and avatar → Voice. All test videos so far (bioflok, Roblox, horror sumur, Pos Ronda) already use it. NEVER change the user's voice selection for a production, and never switch voices between episodes — voice consistency is channel identity.
-- **POV narrator + Habibi (lead): the existing default voice**, `--language id`. Speed locked: **105** for normal themes, **100** for horror. Habibi's narration AND his spoken dialog lines use this same profile, so the "aku" voice never changes inside a video.
-- PRINCIPLE (the creator, 2026-12-06): every character's voice character must match their gender and age — a young girl must not sound like an old man. This governs all voiced dialog choices.
-- VOICED DIALOG IS THE DEFAULT in format 3D (the creator, 2026-12-07) — dialog is spoken, not bubble-only. Locked per-character profiles (also in ROSTER.md): Habibi — main voice, 105 (100 horror); **Adit — second voice, speed 112** (the partner must sound clearly different from the lead); Budi — main voice, speed 115; Oman — main voice, speed 100; Pak Kades & Pak Mamat — main voice, speed 92 (older men, slower); Bu Via — second voice, speed 100; Azzahra — second voice, speed 105 (youngest, lightest). Each dialog line is generated as its own TTS segment in the speaker's profile. State plainly in delivery that all character voices are TTS profiles (main/second voice + speed), never claim they are different real voices.
-- TOOL LIMIT (verified by live test 2026-12-06): the TTS CLI resolves every requested --voice ID — including names from the Settings voice picker and even nonsense IDs — to the user's ONE currently selected voice (`avocado_v2:MAI_03` at test time). Per-character picker voices therefore CANNOT be assigned from the CLI today; the speed/second-voice profiles above are the honest approximation. True per-gender/age voices would need the user to record, or a multi-voice TTS source the user approves — never silently claim a render used distinct character voices when it used the profiles above.
+- Voice consistency is channel identity: never switch a character's voice between episodes without the creator's explicit order.
+- **POV narrator + Habibi (lead): Pondering Canoe `avocado_v2:vg_id_m43`**, `--language id`. Speed locked: **105** for normal themes, **100** for horror. Habibi's narration AND his spoken dialog lines use this same voice, so the "aku" voice never changes inside a video.
+- PRINCIPLE: every character's voice must match their gender and age — a young girl must not sound like an old man. This governs all voiced dialog choices.
+- VOICED DIALOG IS THE DEFAULT in format 3D — dialog is spoken, not bubble-only. Each dialog line is generated as its own TTS segment in the speaker's locked voice below.
+- VOICE LIBRARY CAST (adopted 2026-12-22, replacing the previous sampler cast and the older Edge TTS profiles): each character has a distinct Indonesian voice from the Muse voice library, display name mapped to catalogue ID and verified by generating samples with no substitution: **Habibi Pondering Canoe `avocado_v2:vg_id_m43`** speed 105 (horror 100), **Adit Enthused Chalkboard `avocado_v2:vg_id_m28`** speed 112, **Budi Brave Cloud `avocado_v2:vg_id_m22`** speed 115, **Oman Mulling Driftwood `avocado_v2:vg_id_m27`** speed 100, **Pak Mamat Vibrant Boulder `avocado_v2:vg_id_m44`** speed 92, **Pak Kades Proud Garden `avocado_v2:vd3_vd2_grand_teakettle`** speed 92, **Bu Via Considerate Bell `avocado_v2:vg_id_f32`** speed 100, **Azzahra Victorious Rosette `avocado_v2:vg_id_f37`** speed 105. Generate per line: `tts speak --voice <id> --language id --speed <character speed>`, and measure each segment's duration for scene timing. Eight characters = eight distinct voices; never reuse another character's voice for a new character.
 - Option 7B in the checklist (the creator's own recorded voice for narration) remains available per job when the user picks it; it never silently replaces this standard.
-- APPROVED FREE MULTI-VOICE SOURCE (the creator, 2026-12-07 — he declined ElevenLabs: "gag usahlah, pake gratis dulu aja"): **Microsoft Edge TTS via edge-tts** is the working multi-voice source for character dialog until he says otherwise. Indonesian base voices: `id-ID-ArdiNeural` (male) and `id-ID-GadisNeural` (female) — male/female are genuinely different voices; age/character separation comes from rate+pitch per character: Habibi — Ardi, rate +5%, pitch +0Hz; Adit — Ardi, +12%, +35Hz; Oman — Ardi, +0%, −5Hz; Budi — Ardi, +15%, +15Hz; Pak Kades & Pak Mamat — Ardi, −8%, −30Hz; Bu Via — Gadis, +0%, −10Hz; Azzahra — Gadis, +5%, +40Hz. Samples approved as a test set 2026-12-07: `assets/contoh-suara-tokoh/` (combined sampler + per-character files). Tooling: `tools/voice-test/` (venv + `gen.py`). Quirks verified live: edge-tts must connect DIRECTLY (the egress proxy breaks the speech websocket handshake and its CA is not in certifi — patch `edge_tts.network.SSL_CTX` with a plain certifi context and pass no proxy); connections can time out, so generate per line with retries and skip files already done. The lead/narrator default-voice standard above still stands for narration unless the user picks otherwise; this source covers voiced dialog characters. SWITCH TRIGGER (the creator, 2026-12-07): this free standard stands until his YouTube channel monetizes — at that point he plans to subscribe to ElevenLabs and migrate the character voices there; raise it when monetization happens, not before.
+- EDGE TTS SUPERSEDED (2026-12-22): the old Edge TTS Ardi/Gadis + rate/pitch profiles are replaced by the VOICE LIBRARY CAST above (the 2026-12-06 test conclusion that per-character library voices could not be assigned is expired). Do not use Edge TTS for /roblox unless the creator orders it. Any future paid-voice switch (e.g. ElevenLabs at monetization) remains the creator's manual decision, never automatic.
 
 ## Camera composition and object focus (the creator, 2026-12-07)
 
 - OBJECT FOCUS RULE: whenever the story names or leans on an object — a sign or any readable text (papan nama, jadwal, tulisan di dinding), a key prop (kentongan, senter, surat, kunci), a clue — the camera MUST travel to it: a dedicated zoom beat (dollyIn / snapZoom ending in closeUp from the camera library) that ends with the object large in frame and any text fully legible, held at least ~1.5–2 s. An important object may never stay a background detail the viewer has to hunt for. Mark these beats in the scene table's camera column as `ZOOM OBJEK: <nama objek>`.
+- FRONTAL EXPLANATION ZOOM RULE (the creator, 2026-12-13: "angle kameranya loh" — diagram beats were zoomed from a 3/4 staging angle, so the text sat skewed in perspective): every ZOOM OBJEK beat on readable explanation material — diagram boards, signs, labels, charts, cutaway panels — must END FRONT-ON: camera square/perpendicular to the board's face, eye-level with its centre, text flat and upright in frame, held ~1.5–2 s. The camera travels/rotates from the story staging angle to frontal during the zoom; characters step aside or become edge-of-frame silhouettes for that beat, then the next beat returns to the story angle. A 3/4 perspective view of explanation text FAILS the still check even when the words are technically legible. (Symmetric-reveal exception in the phi rule below covers this frontal end frame.)
 - GOLDEN RATIO COMPOSITION RULE: compose every shot on the golden ratio — place the main subject on a phi grid line or at the golden-spiral focal point (≈ the 0.618 division of the frame), put horizons, doorways, and key props on phi lines, and let camera moves END on a phi-composed frame (the zoom beats above land the object at a phi point, not dead centre, unless the object is a symmetric reveal like a jumpscare face). Dead-centre framing is the exception, not the default.
 - VERIFY IT: the pre-render still check (see QC) must include a phi-grid overlay pass on the beat stills — subject placement checked against the grid, adjusted before rendering if the composition sits off-phi. Report the phi check result in delivery alongside the safe-zone result.
+
+## SINEMATOGRAFI REVISI — kamera dekat, subjek pahlawan, reaksi badan (locked 2026-12-16)
+
+Diagnosis from reviewing published videos frame by frame: the story and narration felt flat not because of the script, but because the camera stayed too far away, the main subject stayed too small, and the characters never reacted with their bodies. In horror that kills the fear; in education it kills the wonder. These five rules are MANDATORY in every /roblox production (horror, education, facts), checked in the scene table, the Gate 3 storyboard stills, and the Gate 5 final frames — including internal QC on any full-auto slate:
+
+1. **KAMERA JADI MATA PENONTON (the camera is the viewer's eyes).** First-person "aku" narration must be visualised as POV: over-the-shoulder of the lead character or FPV, with a slow push-in toward the source of tension/wonder during important beats. A static wide shot from the same room/street corner repeated over and over is BANNED as the default shot; wide is only for a brief establishing beat. A camera that keeps a safe distance makes the viewer feel safe too — no emotion.
+2. **SUBJEK UTAMA ADALAH PAHLAWAN FRAME (the main subject is the frame's hero).** The ghost, the firefly, the secret object — whatever the title promises — must appear BIG and clearly readable in at least one iconic beat (a close-up of the ghost's face staring into camera; a firefly glowing in a jar or on an open palm). A title subject that stays small, far away, or vague in the background is a QC FAIL, no matter how good the set is.
+3. **REAKSI BADAN WAJIB, BUKAN CUMA EKSPRESI (body reaction is mandatory, not just facial expression).** Every emotion beat (fear, wonder, shock) must read from the body: recoiling fast, pressing against a wall, whipping the head around, hands covering the mouth, leaning in closer, flinching. A face that changes while the body stays still and stiff with raised mannequin arms is a QC FAIL. Characters must never slide/glide without steps.
+4. **CAHAYA BERUBAH MENGIKUTI EMOSI (light changes with the emotion).** Flat, even brightness from start to finish is BANNED. Horror: the room light dims/flickers/dies in stages until only moonlight, a flashlight, or a phone remains as the single source near the climax. Education: the subject's own light (firefly, flame, etc.) becomes the source that lights the characters' faces. The visual difference between "safe/ordinary" and "dangerous/wondrous" must be visible.
+5. **TEMPO SHOT MEMENDEK MENJELANG PUNCAK (shot tempo shortens toward the peak).** The opening shot may be calm (±5 s), then cuts get progressively shorter (3 → 2 → 1.5 s) toward the climax/payoff, closing with a brief silence/freeze on the iconic image. The same composition repeated at the same duration throughout the video is a flat tempo — QC FAIL. Science explanations are shown visually side by side (a hot lamp vs cold light), not as a long static notice board — a frontal board is still allowed, but brief, and only after the proof has been shown.
+
+## GERAKAN TOKOH SESUAI NARASI — character movement must be real AND match the narration (locked 2026-12-18)
+
+Diagnosis from reviewing published videos: characters slid stiffly, their movement was generic and not tied to the narration, and QC only inspected still frames — so wrong movement kept passing. This standard locks two things at once: character movement must be **real** AND **match the narration**. It sharpens point 3 of SINEMATOGRAFI REVISI (body reaction) and the MOVEMENT rules; where another section reads loosely on character movement, this section wins.
+
+1. **SPECIFIC MOVEMENT PER BEAT, STARTING ON ITS TRIGGER WORD.** Every narration/dialogue beat must have a specific character movement tied to what the sentence says, starting exactly on its trigger word in the voice-over — not before it, not after the sentence ends. Example: narration says "mundur" (step back) = the character steps back in small tense steps on that word; "menoleh" (turns to look) = head + body turn; "tanganku gemetar membuka pintu" (my trembling hand opens the door) = a trembling hand rises and touches the handle. Generic walk/idle/startle movement with no link to the narration = **QC FAIL**. A moving camera is not enough — camera movement never replaces character acting.
+2. **A REAL MOVEMENT RIG IS MANDATORY.** A walk cycle with opposite arm–leg swing, body bob, a sense of body weight, hip/shoulder turn, and acceleration–deceleration when starting, stopping, and turning. Reactions must be sequential and flowing (startle → recoil → hands to mouth), never an abrupt pose swap. Sliding without steps, stiff hanging arms, or a gliding body = **QC FAIL**.
+3. **SCENE TABLE + GATE 3.** The scene table must carry a **"Gerakan Tokoh + Kata Pemicu"** column per beat (which character, what movement, which voice-over word triggers it); Gate 3 storyboard/shot notes must name it per beat. A beat without this column filled in specifically may not proceed to render.
+4. **ANTAR-FRAME QC, NOT STILLS ALONE.** Gate 5 QC and any full-auto internal QC must check movement **between frames** from the final MP4: extract sequential frames per beat and verify steps match displacement (no sliding), movement starts on its trigger word, and reactions flow in sequence. A correct still frame never passes wrong movement.
+5. **APPLIES FROM THE NEXT PRODUCTION.** Applies to every production from now on, including any full-auto slate; a run already in progress is not disturbed — the standard applies from the next title.
 
 ## ASSET GATE — no "sudah render, ternyata tidak ada X" (the creator, 2026-12-08: "Catet di semua SKILL")
 
@@ -134,11 +201,35 @@ Run this 3-point check at the scene-table stage and again in the pre-render stil
 
 ## SEND CHECK — bahan · cahaya · kamera (added 2026-12-08 at the creator's order "update ya", from @sendcr3ative's "Kota 3D pertama gue jelek" video, analysed frame-by-frame + verified transcript)
 
-Companion to the Isaac Check — Isaac governs identity/location/camera-spec; Send Check governs whether the rendered world reads as REAL or as flat plastic. Three points, checked on pre-render stills and again at QC:
+Companion to the Isaac Check — Isaac governs identity/location/camera-spec; Send Check governs whether the rendered world reads as a place or as an empty stage. Three points, checked on pre-render stills and again at QC. NOTE (2026-12-15): point 1 BAHAN is SUPERSEDED for this skill by the ROBLOX PADAT standard below — realistic procedural textures made the world stop reading as Roblox; points 2 CAHAYA and 3 KAMERA stand unchanged.
 
-1. **BAHAN — no flat colors.** "Tembok asli nggak ada yang mulus — pasti belang, pasti kotor dikit." Every kit material gets procedural variation as a KIT STANDARD (not per-video improvisation): canvas-generated textures with noise, dirt/stains, grain and roughness variation — wood planks belang, dirt road with texture and scattered tone, walls with stains near the ground, fabric with weave noise. A large surface rendered as one flat MeshLambert/Standard color FAILS this check. Characters' locked identity colors stay exact (identity beats texture), but world/kit surfaces never ship flat.
+1. **BAHAN — see ROBLOX PADAT below.** (The original 2026-12-08 wording demanded procedural texture variation on every kit material; the creator's 2026-12-15 verdict on the rich-texture test — "kalau textur kaya, roblox malah bukan seperti roblox" ["with rich textures it stops looking like Roblox"] — replaced it for this skill with flat plastic Roblox materials + set density.)
 2. **CAHAYA — light must bounce.** One key light (sun/moon/lamp) + sky/hemisphere ambient + a COLOURED BOUNCE FILL tinted by the dominant nearby surface (warm/reddish near brick or earth, greenish near trees/rice, cool near water) placed opposite the key at low intensity. Flat "light only sticks to the surface it hits" lighting FAILS. NOTE: this is the PRINCIPLE of path tracing, not the engine — never path-trace this headless Three.js pipeline (render time explodes); fake the bounce with the tinted fill.
 3. **KAMERA — eye level is the default ground.** POV and establishing shots default to the character's eye height (≈1.6 m in world scale), wide-ish lens, looking INTO the space (down the road/into the set), not floating flat side-on. Deviations (high/low angles) are allowed when the beat's emotion calls for them and are named in the scene table — a default floating flat camera FAILS (cross-checks the Isaac Check camera spec and the Kamera V2 lens discipline from the Uji Pro tests).
+
+## ROBLOX PADAT — set standard (locked 2026-12-15, after the 5 s test)
+
+Proven reference: `examples/roblox-padat-pos-ronda.mp4` (5.25 s, night-watch post street scene). The reasoning: a rich realistic-textured environment (tested the same night at 3.8 s/frame) stops reading as Roblox — only the characters remain Roblox. The locked standard is therefore **dense, not textured**: richness comes from set density, layering, lighting and living motion, never from realistic materials.
+
+- **ROBLOX IDENTITY FIRST:** blocky forms everywhere, plastic matte/glossy materials, studs on ground/road/platform surfaces, flat but VARIED colours (pastel house rows, colour-blocked roofs/props). Procedural realistic textures (wood grain, brick, dirt, stains), alpha foliage and photoreal surfaces are an identity QC FAIL in this skill. Variation comes from colour blocking, studs, trim pieces and prop density — not texture maps.
+- **THREE DENSE LAYERS IN EVERY SHOT:** foreground framing props (post pillars, bicycle, pots, fence, cart edge), midground anchors (small shop with readable signage, pushcart, utility poles with sagging cables, laundry lines, crates, barrels, cones, parked bicycle), background depth (varied house rows with lit windows, the hero/empty house, block trees/palms, hills, moon/stars, fog). An empty layer, a plain sky, or a street of identical bare boxes FAILS the still check. Houses vary in colour, height and roof; windows glow at night; signage the story leans on stays readable (the frontal zoom rule still applies).
+- **CINEMATIC LIGHT, ROBLOX MATERIALS:** SEND CHECK cahaya stands — key light + hemisphere ambient + coloured bounce fill, practical lights (hanging lamp, street lamp, lit windows), ground fog at night, night scenes dark but never pitch black. Lighting carries the mood; materials stay plastic.
+- **LIVING SET:** the /hidup overlay is part of this standard — at least two ambient motions per segment (cat crossing, laundry flutter, cooking smoke, falling leaves, flickering lamp, fireflies), stopping/ducking before a horror climax as the beat requires.
+- **PERFORMANCE DISCIPLINE (measured):** InstancedMesh for studs and repeated props, shared materials, at most ONE shadow-casting light, no alpha-foliage or heavy transparent stacks. Measured render: **1.21 s/frame** at 720x1280 (vs 0.65–0.8 sparse, 3.8 rich-textured) — roughly 1.5–1.9x the old sparse cost, so estimate render time before any long production and state it at Gate 4. Build location kits ONCE (village street, night-watch post, small shop, empty house) and reuse/rearrange/recolour them across titles; per-title set building from zero is what makes this standard unaffordable on a daily slate.
+- **QC:** Gate 3 storyboard stills and Gate 5 final-MP4 frames must prove, at a glance: reads as Roblox (blocky/plastic/studs) AND the set is dense in all three layers. Either half missing fails — sparse-but-Roblox and rich-but-not-Roblox are both rejects.
+
+
+## SCULTA OBJECT FACTORY — how Padat set kits + props are built (the creator, 2026-12-19, after the night-watch-post kit test passed)
+
+ROBLOX PADAT set kits and props are built with **Sculta**: Sculta-Pipe script → evaluate → watertight GLB, loaded into Three.js. The Padat standard stays exactly as locked (blocky plastic with studs, varied flat colours, three dense layers, zero realistic textures) — Sculta only replaces how the geometry is built. Characters, rigs, and GERAKAN TOKOH SESUAI NARASI stay on the existing pipeline, untouched by Sculta.
+
+- **Sculta's role:** Sculta (open-source, CLI/npm `sculta-3d`, declarative Sculta-Pipe language) is the **object factory** — it replaces Blender's role of *building* 3D objects: write a `.sculta` script, evaluate, export a **GLB**. It is NOT a rigging/animation/scene-render tool; camera, lighting, animation and rendering stay in Three.js.
+- **Receipt check is mandatory:** every evaluation returns a watertight receipt per part (WT=ok + volume + bbox) — non-watertight parts are fixed before the GLB is used, never passed along silently. `--critique` is a helper lint (floating shells, unintended intersections), judged case by case.
+- **Named parts:** objects are built as named parts (not one merged mesh) so moving pieces can be animated in Three.js; pivots for rotating/swinging parts are wrapped manually from their bbox in Three.js.
+- **Licence:** Sculta is GPL — used as a separate tool (CLI/npm), never embedded into a closed product.
+- **Honest fallback:** if Sculta fails or does not fit a particular shape, build manually in Three.js as before and report the compromise honestly at the gate/QC — never force a poor Sculta result just to use the new tool.
+- **RENDER TECHNICAL REQUIREMENT (mandatory):** Sculta studs are real geometry and a kit can reach 98 parts = 98 draw calls; the test render measured heavier than a manual kit. Therefore **mass studs and repeated props stay InstancedMesh in Three.js** (Sculta studs are replaced/instanced on load) and **static parts are merged as needed** (merge per material) so the daily slate's render cost does not rise above the measured Padat standard. A Sculta kit that makes rendering far heavier with no visual reason has not passed yet — optimise before production.
+- **Test evidence (2026-12-19):** a 98-named-part night-watch-post kit, 156-line script, first evaluation 98/98 watertight in about 1 second, GLB in about 3 minutes; the Padat look achieved. The ASSET-CHECKLIST records the `.sculta` script + GLB file per kit/prop (present = GLB exists + still verified), and kits are saved back into the asset library as with the enrichment rule above.
 
 ## Music and sound rules (user feedback 2026-12-06: the horror test was great but lacked theme-matched background music)
 
@@ -147,12 +238,14 @@ Companion to the Isaac Check — Isaac governs identity/location/camera-spec; Se
 - Sources, in order of preference: (1) CC0 music — build and keep a small library at `projects/music-library/` with licence notes per track, (2) synthesised ambient beds (ffmpeg tones/noise — the horror test's brown-noise wind bed and dissonant sting synthesis are proven patterns), (3) CC0 SFX from the Clipwing library for beats. Never use unlicensed commercial music or ripped game sounds. Recorded SFX must be verifiably CC0 (the /motion rule); synthesised sounds are the fallback, never unlicensed rips.
 - SFX beat map (adapted from /motion — map sounds to motion beats in every video): a pop on every object pop-in and every dialog bubble, a whoosh on scene transitions and fast camera moves (snapZoom, groundSkim), a tick on build steps/checklist-like beats, a ding on caption keyword highlights and reveals, a success chime on the closing payoff for non-horror themes; horror replaces the chime with its sting and uses silence as a beat. List the chosen music/SFX per scene in the scene table so the user can see the sound design before render.
 
+- GHOST LAUGHTER IS NEVER TTS TEXT (the creator, 2026-12-10 — Edge TTS reading "hihihi" in Indonesian came out as "hai hai hai", a greeting, funny not scary): laughter is a non-verbal vocal sound and must come from a synthesised laugh pack (e.g. `projects/sfx-library/tawa-hantu/`) or a verifiably CC0 recorded laugh — never from any TTS voice reading laugh text in any language. THE CREATOR'S VERDICT (2026-12-12, "ini ajalah" on the sampler): the DEFAULT/approved ghost laugh is `kunti-cekikik-jauh.mp3` (wet reverb, as if from inside an empty house) — use this one unless the creator asks otherwise; the other three variants (kunti dekat, nenek serak, pelan mengancam) stay in the library unapproved as defaults.
+
 ## Script and scene table
 
 - Write narration/dialog in simple Bahasa Indonesia (Bahasa Bayi when it fits). Narration timing ≈ 2.2 words/second; one scene = one narration segment = one visual state, 3–10 s per scene. Set each scene's length to its audio length + ~0.8 s so the picture never cuts the voice (the /motion timing rule).
 - COLLISION RULE (the creator feedback, 2026-12-07 — in the POV Pos Ronda the actors clipped through the pos posts and trees): characters NEVER pass through solid objects. Route every movement path around props (pos posts, trees, wells, fences, walls) with visible clearance — curve the path or add a waypoint; never animate a straight line through a solid. When blocking a scene, list which props each path passes NEAR, and in the pre-render still check include stills at those passing moments to prove there is no clipping/interpenetration (limbs inside posts count as clipping too). A path that clips is a failed still — fix the path, not the camera.
 - POV + VOICED DIALOG GRAMMAR (format 3D, the creator 2026-12-07 — the pattern he specified): the lead narrates in first person and BRIDGES into dialog, the dialog is then spoken aloud by the characters, then narration resumes. Example: narration (Habibi): "Aku bertanya sama Adit..." → spoken (Habibi): "Dit, malam ini giliran siapa yang ronda?" → spoken (Adit): "Kita berdua, Bi. Sampai subuh." → narration (Habibi): "Dan di situlah semuanya mulai aneh." Rules: narration never quotes the dialog it bridges into (no double-telling); dialog lines stay short (≤ ~10 words) and sound like real speech; every dialog beat names its speaker in the scene table (extra column or line: `Dialog bersuara: Habibi: "..." / Adit: "..."`); horror keeps dialog sparse — the quieter the night, the scarier the one spoken line lands.
-- For videos over ~30 s, present a scene table before rendering and wait for the user's OK: columns = scene #, narration/dialog text, location (kit), avatar action, camera move, music/SFX. For short tests (≤ ~30 s) the checklist approval is enough — do not add gates the user did not ask for.
+- For videos over ~30 s, present a scene table before rendering and wait for the user's OK: columns = scene #, narration/dialog text, location (kit), avatar action, **Gerakan Tokoh + Kata Pemicu** (movement + its voice-over trigger word, see GERAKAN TOKOH SESUAI NARASI), camera move, music/SFX. For short tests (≤ ~30 s) Gates 1–2 may be presented as one combined package, but no gate is skipped (the creator's all-skills gate order, 2026-12-09).
 - Story structure: hook (1–3 s) → stakes/promise → cause-and-effect chain of scenes → climax at ~75% → payoff that answers the hook → closing engagement. Horror adds: rule → violation → small signs → climax → one unanswered thread for comments.
 - POLA MITOS VS SAINS (Fakta Unik sub-pattern — from the reference video "Kenapa Tukang Es Puter Ini Menabur Garam ke Esnya?" by Konon Loh Yaaaa, analysed 2026-12-07; added to the skill at the creator's order 2026-12-07): for everyday-strange-habit topics (street food, farming, fishing, household tricks). Beats: (1) HOOK — the strange habit shown up close ("Kenapa tukang es puter ini menabur garam ke esnya?"); (2) the folk/mystical explanation, whispered by the crowd ("garamnya buat mengusir setan..."); (3) a SCEPTIC character questions it on logic/cost grounds; (4) strange observations pile up that the myth cannot explain; (5) a simple EXPERIMENT — the key element is removed/hidden and the result visibly fails; (6) the element is restored and the SCIENCE pays off (there: salt lowers the freezing point — the explanation must satisfy the technical-accuracy rule, with a cutaway/diagram set when the mechanism is invisible); (7) CIRCULAR closing — the final beat mirrors the opening image. In POV format the lead plays either the sceptic or the practitioner; the other role goes to the partner/authority character.
 - Keep a simple continuity note per scene (avatar position, props present, location state) so later scenes never contradict earlier ones. Props accumulate; sets are never reset mid-story.
@@ -223,10 +316,10 @@ Proven across the three Uji Pro craft tests (project `projects/uji-pro-20dtk/` �
 - **Standing depth checklist for lived-in sets** (from `depth-pack.js`, adapted per location, never a bare stage): floor covering (tikar) · heat source + vessel (tungku + teko) · hanging lamp WITH visible cord + light cone · crate + cups · fence + gate · background house with LIT window + clothesline · ground stones + puddle · fireflies/ambient particles · seating props · broom.
 - **VISIBILITY RULE:** every depth item must be VISIBLE in at least one FINAL frame, or it is flagged "partial" in the delivery — an asset nobody can see does not exist (V1 built sandals and a lit window that never landed in a single final frame).
 
-### MATERIALS (first BAHAN pass — the concrete form of Send Check point 1)
+### MATERIALS (superseded by ROBLOX PADAT, 2026-12-15)
 
-- **Procedural canvas textures** with grain, dirt and roughness variation are applied to wood (planks/bench/table), ground (dirt mottling), cloth (weave on the lead's shirt, plaid on the partner's) and roofs/house walls (grime) — `materials3.js` is the reference implementation; no large flat fills ship.
-- **Locked-design exceptions** are allowed ONLY as character design and must be named as exceptions in the delivery (the Sosok's white sheet stays flat — that flatness IS the character).
+- **World/kit surfaces are flat plastic Roblox materials** — colour blocking, studs and trim pieces carry the variation; procedural grain/dirt/grime textures on wood, ground, roofs and walls are retired for this skill (they broke the Roblox read in the 2026-12-15 rich-texture test). `materials3.js` remains only as a historical reference, not the standard.
+- **Character identity patterns stay** (locked design, e.g. shirt weave/plaid, the Sosok's flat white sheet) — identity beats material rules, and any other exception must be named in the delivery.
 
 ### LIGHT
 
@@ -238,3 +331,186 @@ Proven across the three Uji Pro craft tests (project `projects/uji-pro-20dtk/` �
 
 - **Every "fixed / passed / visible" claim in a delivery must be proven on frames EXTRACTED FROM THE FINAL RENDERED MP4** (ffmpeg grabs at named timestamps), never from one-off pre-render stills — the sequential render can and does diverge from single stills (V2's Shot-1 face-lighting claim passed in stills and failed in the final file).
 - **The delivery report lists the evidence timestamp for each claim** (e.g. "two-shot: t9.5 & t11.0"); anything that cannot be proven this way is reported as partial, honestly.
+
+## SEND DESTINATION RULE (the creator, 2026-12-13)
+After a finished video is delivered, the final send choice must name the DESTINATION, never a bare "Kirim": present each destination by name (e.g. **Kirim ke <Destination A>**, **Kirim ke <Destination B>**) plus **Jangan kirim** as the options. Each destination has its own webhook; never mix them up. Send only to the destination the creator picks, and report the HTTP status and post ID back.
+
+## Anti Slop & Kebijakan Platform
+
+Aturan bersama semua skill video dalam suite ini. Berlaku di setiap produksi, termasuk slate/seri full-auto, dan dicek di QC internal sebelum video dikirim/diposting. Bila ragu ada pelanggaran: perbaiki dulu atau laporkan — jangan kirim yang melanggar.
+
+**Anti slop:**
+- Setiap video wajib punya ide dan sudut cerita sendiri. Dilarang memakai template yang sama lalu hanya mengganti judul/teks — variasi harus nyata, bukan kosmetik.
+- Fakta dicek sebelum naskah dikunci. Klaim tidak boleh dikarang atau dilebih-lebihkan; bila ada sisi sebaliknya yang material, twist jujurnya wajib masuk naskah.
+- Kualitas visual dan suara wajib lolos QC gate yang berlaku di skill ini. "Yang penting upload" bukan standar — video asal jadi tidak dikirim.
+
+**Kebijakan platform (YouTube reused/inauthentic content dan aturan sejenis di platform lain):**
+- Dilarang reupload atau kompilasi karya orang lain. Referensi hanya untuk mempelajari prinsip, tidak pernah menyalin karakter, pose, set, naskah, atau kata-kata.
+- Dilarang aset berhak cipta: musik tak berlisensi, tekstur/aset game, logo brand palsu/tiruan. Musik dan SFX hanya CC0, berlisensi jelas, atau sintesis sendiri.
+- Video dalam satu slate/seri wajib bervariasi nyata — cerita, set, hook, dan struktur berbeda — agar tidak terbaca produksi massal templated (inauthentic content).
+- Bila visual/suara hasil AI dan platform mewajibkan disclosure, paket posting wajib menginstruksikan menyalakan label AI-info/AI-generated.
+- Judul, thumbnail, dan frame pertama tidak boleh clickbait kosong: yang dijanjikan harus benar-benar ada dan dibayar di dalam video.
+
+## DELIVERY NARASI = ADEGAN (terkunci kreator 2026-12-25)
+
+Standar ini dikunci kreator 2026-12-25 setelah sebuah video bukti lolos penilaian kreator:
+penonton awam harus paham maksud adegan dari gambarnya, bukan cuma
+mendengar narasinya. Ia mengikat aturan lama yang sudah ada di skill
+ini — GERAKAN TOKOH SESUAI NARASI, QC TELITI, KAMUS KAMERA EMOSI, dan frontal explanation zoom — bukan menggantikannya dan bukan menumpuk duplikat;
+bila poin di bawah sudah diatur seksi lama, seksi lama itu yang
+dirujuk. Aturan terkunci host menang bila bentrok.
+
+1. **Satu klausa narasi = satu kejadian harfiah terlihat.** Kejadian
+   mulai pada kata pemicunya; setiap kata kerja narasi wajib
+   benar-benar terjadi di gambar, bukan reaksi generik atau diagram
+   statis yang berdiri sendiri.
+2. **Rantai maksud untuk penonton awam:** normal → anomali/perubahan
+   → reaksi tokoh menerjemahkan arti → bukti fisik → makna terungkap
+   → akibat/penutup. Narasi menjawab satu pertanyaan penonton per
+   kalimat: apa yang terjadi, kenapa aneh/penting, buktinya mana,
+   artinya apa. Tanpa simbol/metafora yang butuh tafsir; satu-satunya
+   misteri yang boleh tersisa adalah pilihan/pertanyaan penutup,
+   bukan maksud cerita.
+3. **ARAH BACA LAYAR.** Arah gerak dinilai dari layar penonton:
+   membesar = maju, mengecil = mundur, menyamping = menjauh/mendekat.
+   Gerak menjauhi ancaman/sumber tidak boleh searah kamera sampai
+   terbaca maju (dan sebaliknya) — pelajaran cacat video bukti:
+   klausa "mundur satu langkah" terbaca maju karena tokoh menghadap
+   kamera dan bergerak menjauhi ancaman searah kamera. Untuk
+   mundur/mendekat yang penting secara cerita pakai shot samping 3/4
+   (ancaman di satu sisi frame, tokoh melangkah ke sisi lain) atau
+   staging setara yang arahnya tidak ambigu. QC strip antar-frame
+   wajib memeriksa arah + perubahan skala di layar, bukan cuma kaki
+   melangkah/bob/posisi dunia 3D.
+4. **Suara dan reaksi sesuai peran.** Tokoh bersuara sesuai peran
+   cerita (dialog tokoh tidak diganti narator tunggal); reaksi
+   wajah/badan terbaca besar saat konflik; punggung tokoh hanya
+   singkat dan disengaja (beat hening), bukan babak konflik.
+5. **Prop payoff dan cahaya.** Bukti/temuan/pengungkapan dapat
+   insert frontal utuh tanpa penghalang, terbaca di ukuran HP
+   (aturan frontal zoom yang sudah ada tetap berlaku); cahaya/glow
+   lahir tepat di sumbernya (bohlam/lampu/senter), tidak menempel di
+   badan tokoh; caption maks 2 baris dan kosong saat beat hening.
+6. **Dosis, bukan kewajiban tiap video:** beat hening terencana
+   sebelum pengungkapan (musik duck/out, tokoh membeku, push-in
+   pelan) dan penutup pengulangan motif gambar pembuka boleh dipakai
+   bila cerita membutuhkannya.
+7. **Gate 3 + Gate 5.** Gate 3 storyboard: tiap klausa narasi punya
+   still kejadiannya, bukan cuma suasana. Gate 5 QC: tabel bukti
+   `timestamp | klausa narasi | kejadian terlihat | sesuai/tidak`
+   dari frame MP4 final, plus strip antar-frame untuk gerak penting;
+   plus **UJI PEMAHAMAN BISU** — contact sheet tanpa narasi harus
+   bisa diceritakan ulang maksudnya oleh yang tidak tahu naskah.
+   Klausa yang gagal = render ulang beat itu; tidak boleh ditulis
+   sebagai kompromi lolos.
+8. **Dosis host ini:** standar penuh tokoh+adegan: klausa, reaksi, bukti, dan arah baca layar berlaku utuh di setiap beat cerita.
+
+### Coverage & Long Utuh (kreator, 2026-12-30 — sesudah analisa video panjang + Short yang gagal delivery)
+
+Diagnosis: sebuah video panjang ternyata tiga Short disambung (CTA
+"Part berikutnya besok" + rekap antar-part masih di dalam "cerita
+lengkap"), narasi menceritakan kejadian yang gambar tidak tunjukkan
+(timbangan bergerak tapi timbangan absen, sembunyi di bawah lapak
+tapi tokoh berdiri, lampu padam tapi gambar tetap terang, pagi ramai
+tapi langit malam, koin terbaca donat, rantai coretan, daun oval),
+satu shot lebar set yang sama hampir semua beat, cahaya tidak berubah
+sore/malam/padam/pagi, tokoh menghadap kamera tanpa eyeline, tokoh
+pendukung kepala melayang di belakang lapak, caption vertikal melebar
+di landscape, SFX tidak terdengar. Di Short-nya: pemberi titipan
+(ibu) tiba-tiba berdiri di lokasi tujuan (pasar) lalu hilang tanpa
+exit, modelnya mirip penjual sampai hook terbaca salah tokoh, caption
+menabrak zona UI Shorts, hook mengulang persis beat akhir, loop
+restart kasar, tokoh vertikal terpotong tepi dengan lantai kosong
+besar. Blok ini menegakkan delivery narasi di atas, bukan lapisan baru.
+
+1. **LONG UTUH, BUKAN SAMBUNGAN SHORT.** Video panjang dirancang dan
+   direkam sebagai satu cerita utuh awal–tengah–klimaks–penutup.
+   Dilarang menyambung file atau naskah part mentah jadi long. Di
+   dalam long tidak ada CTA "part berikutnya besok", tidak ada rekap
+   antar-part; subscribe CTA maksimal satu, di akhir atau cliffhanger
+   yang memang dirancang untuk long. Short boleh dipotong/diturunkan
+   dari cerita yang sama, tapi long tidak boleh berisi sisa struktur part.
+2. **CHECKLIST KLAUSA-KE-SHOT SEBELUM RENDER.** Tiap klausa narasi
+   wajib punya shot bernama sebelum render: subjek, framing, aksi
+   terlihat, kata pemicu. Klausa yang kejadiannya tidak bisa
+   ditunjukkan — prop belum ada, aksi belum teranimasi, keadaan
+   cahaya belum dibuat — wajib ditulis ulang ATAU prop/aksinya
+   dibangun dulu. Klausa tanpa shot = scene table belum lolos.
+3. **COVERAGE MINIMUM.** Master wide + close-up/insert frontal 3–4
+   prop cerita utama + reaction shot. Kamera mengikuti kata
+   benda/subjek klausa (topik yang diceritakan), bukan satu shot
+   lebar dipakai semua beat. Prop payoff terbaca bentuknya di ukuran
+   HP — koin cakram padat berkilau bukan cincin, rantai mata rantai
+   nyata bukan coretan, daun berbentuk daun — dan jadi hero di
+   beat-nya, tidak kecil di belakang tokoh foreground.
+4. **KEADAAN CAHAYA/WAKTU SESUAI NARASI.** Sore, malam, lampu padam,
+   dan pagi adalah keadaan visual berbeda: langit, grade, dan
+   praktikal berubah mengikuti narasi. "Lampu padam" wajib gambar
+   benar-benar gelap, "pagi" wajib langit terang dan set berubah,
+   "sore" tidak boleh langit malam. Kontinuitas salah = QC FAIL.
+5. **STAGING & EYELINE.** Tokoh menghadap lawan bicara/subjek, bukan
+   kamera, kecuali beat POV/alamat penonton yang disengaja. Tokoh
+   pendukung/hantu tidak boleh kepala melayang di belakang lapak/prop
+   — torso utuh terlihat atau staging diubah. Aksi yang diceritakan
+   wajib diperagakan, bukan pose diam menghadap kamera.
+6. **CAPTION PER FORMAT.** Caption long landscape maksimal ±60%
+   lebar frame, di dalam safe area, tidak menutupi kaki/prop/payoff,
+   kontras kata non-aktif cukup. Ukuran vertikal tidak dipakai ulang
+   di landscape.
+7. **AUDIO KEJADIAN.** Jeda napas/sunyi sebelum beat scare/reveal,
+   suara tokoh terbedakan dari narator, SFX kejadian kunci yang
+   diceritakan wajib terdengar, musik ducking di bawah suara.
+8. **QC NONTON PENUH DENGAN CHECKLIST.** MP4 final dicek satu kali
+   penuh lawan checklist klausa-ke-shot, bukan hanya still sampling.
+   Beat gagal dirender ulang, bukan kompromi lolos. Laporan wajib
+   menyebut jumlah klausa diperiksa dan klausa gagal yang dirender ulang.
+9. **PETA TOKOH-LOKASI (kontinuitas kehadiran).** Scene table tiap
+   beat mencatat siapa ada di lokasi mana. Pemberi titipan/peringatan
+   tetap di lokasinya; adegan titipan/peringatan dipentaskan di
+   lokasi pemberinya. Perpindahan lokasi wajib ditunjukkan:
+   establishing lokasi asal → berangkat/perjalanan → tiba. Tokoh
+   dilarang muncul di tujuan atau hilang tanpa beat perpindahan/exit
+   yang terlihat. Adegan yang narasinya di rumah tidak boleh
+   dipentaskan di set lokasi tujuan hanya karena set itu tersedia —
+   bangun lokasi asalnya atau tulis ulang narasinya. Tokoh teleport
+   = QC FAIL.
+10. **IDENTITAS TOKOH TERBEDAKAN.** Tokoh pendukung yang mirip
+    peran/jenis wajib beda model/warna/siluet jelas di ukuran HP,
+    dicek khusus di frame hook; penonton bisa membedakan siapa yang
+    melakukan aksi tanpa bantuan narasi.
+11. **SAFE AREA SHORTS.** Caption dan wajah/subjek utama di luar zona
+    judul/handle bawah dan rel aksi kanan UI Shorts. Caption vertikal
+    tidak edge-to-edge, ada margin samping, kontras kata non-aktif
+    cukup, wrap tidak menyisakan satu kata yatim. QC cek dengan
+    caption player menyala agar title card hook tidak tertutup.
+12. **DISIPLIN HOOK SHORT.** Title card frame-1 terbaca tanpa
+    tabrakan caption; hook boleh menggoda klimaks tapi tidak
+    mengulang persis beat akhir kata-per-kata/gambar-per-gambar.
+13. **CLIFFHANGER + LOOP PART.** Frame akhir Short berima visual
+    dengan frame-1 agar loop nyambung, bukan restart kasar; CTA
+    sebelum titik loop; janji part berikutnya konsisten dengan jadwal
+    tayang yang disarankan.
+14. **KOMPOSISI VERTIKAL.** Lantai/foreground kosong dibatasi, tokoh
+    yang bicara utuh di dalam frame dengan headroom, minimal satu
+    punch-in/insert per klausa scare di vertikal. Tokoh terpotong
+    tepi di shot dialog = QC FAIL, render ulang.
+
+## KAMUS KAMERA EMOSI (locked 2026-12-21 — gerakan kamera mengikuti emosi narasi)
+
+Locked as a dictionary: aturan kamera lama bilang kamera harus bergerak; kamus ini bilang gerakan MANA untuk emosi APA. Ia mempertegas aturan kamera yang sudah ada di skill ini, bukan menggantikannya. Proven readable in a 5-second test (six labelled moves in sequence, antar-frame QC passed).
+
+| Gerakan | Cara | Emosi / fungsi | Jatah |
+|---|---|---|---|
+| **Pull-back** | kamera mundur, karakter makin kecil | sendirian, ditinggal, kalah | bebas, lawan push-in |
+| **Pan / tracking** | pan = kamera berputar di tempat mengikuti arah pandang; tracking = kamera ikut berpindah mengikuti subjek | menoleh menemukan sesuatu; mengikuti perjalanan/aksi | bebas |
+| **Tilt naik** | dari bawah naik pelan ke muka | berkuasa, mengancam — senjata hantu/tokoh dominan | sekali per video, di klimaks |
+| **Crash zoom** | zoom dihentak masuk ke muka, bukan zoom pelan | kaget, penekanan | maks 2x video panjang, di kata pemicu kaget |
+| **Hitchcock zoom** | muka tetap segitu, background meregang (dolly lawan perubahan FOV) | dunia berubah, titik balik sadar | 1x per judul, di titik balik |
+| **Crane naik** | kamera naik, ruangan/set kebuka semua | lega, titik balik, reveal akhir | bebas, terutama penutup |
+
+Aturan pengikat:
+1. **Terikat emosi + kata pemicu.** Scene table wajib kolom **Gerakan Kamera + Emosi + Kata Pemicu** per beat: gerakan apa, emosi narasi apa yang dilayaninya, kata VO apa yang memulainya. Kamera bergerak karena cerita bilang begitu, bukan karena bosan — gerakan tanpa kaitan emosi narasi = QC fail, sama seperti gerakan tokoh generik.
+2. **Jatah bumbu keras dibatasi.** Crash zoom dan Hitchcock zoom adalah bumbu keras: melebihi jatah di tabel = revisi, kebanyakan merusak rasa dan jadi komedi/murahan.
+3. **QC antar-frame final MP4.** Tiap gerakan kamus diverifikasi dari frame berurutan MP4 final (awal vs akhir gerakan terbaca: karakter mengecil, background meregang, set kebuka), bukan dari niat scene table. Gerakan yang tidak terbaca di frame = belum lolos.
+
+**Dosis /roblox: PENUH.** Keenam gerakan berlaku horor dan edukasi, termasuk internal QC slate full-auto. Tilt naik adalah senjata hantu di klimaks; pull-back untuk beat ditinggal/sendirian sesudah hantu hilang; crane naik membuka set di akhir Part 3/video panjang.
